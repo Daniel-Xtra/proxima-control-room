@@ -1,5 +1,5 @@
 import { t } from "../i18n/t";
-import { clearTokens, getTokens, setTokens } from "./tokenStore";
+import { clearTokens, getAccessToken, setAccessToken } from "./tokenStore";
 
 /**
  * Transport layer. The backend responds with a `{ status, message, data }` envelope.
@@ -45,6 +45,8 @@ const BASE_URL = (import.meta.env.API_BASE_URL ?? "http://localhost:3200/api/v1"
   "",
 );
 
+const AUTH_PATH = "/admin/auth/";
+
 type QueryValue = string | number | boolean | undefined;
 
 export interface RequestOptions {
@@ -87,6 +89,8 @@ async function execute<T>(path: string, options: RequestOptions, token: string |
       },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal,
+      // Only the sign-in routes carry the refresh cookie, which the API may be setting from another origin.
+      credentials: path.startsWith(AUTH_PATH) ? "include" : "same-origin",
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
@@ -115,23 +119,47 @@ async function execute<T>(path: string, options: RequestOptions, token: string |
 
 let refreshing: Promise<boolean> | null = null;
 
-/** One refresh at a time: concurrent 401s wait for the same rotation of the refresh token. */
+/** Whose session an access token belongs to, read from its payload. It is not verified here: the API does that. */
+function subjectOf(token: string): string | null {
+  try {
+    const payload = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    return (JSON.parse(window.atob(payload)) as { subject?: string }).subject ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Tabs share the refresh cookie, and each refresh replaces it. Two tabs sending the same one looks like theft to the
+ * API, which then ends the session, so tabs take turns.
+ */
+function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
+  return navigator.locks
+    ? (navigator.locks.request("proxima.refresh", work) as Promise<T>)
+    : work();
+}
+
+/** One refresh at a time: concurrent 401s wait for the same rotation of the refresh cookie. */
 function refreshTokens(): Promise<boolean> {
-  refreshing ??= (async () => {
-    const tokens = getTokens();
-    if (!tokens) return false;
+  refreshing ??= oneTabAtATime(async () => {
+    const current = getAccessToken();
+    if (!current) return false;
     try {
-      const data = await execute<{ access_token: string; refresh_token: string }>(
+      const data = await execute<{ access_token: string }>(
         "/admin/auth/refresh-token",
-        { method: "POST", body: { refresh_token: tokens.refreshToken } },
+        { method: "POST" },
         null,
       );
-      setTokens({ accessToken: data.access_token, refreshToken: data.refresh_token });
+      // Another admin may have signed in from another tab. Never carry on as someone else.
+      const before = subjectOf(current);
+      const after = subjectOf(data.access_token);
+      if (before && after && before !== after) return false;
+      setAccessToken(data.access_token);
       return true;
     } catch {
       return false;
     }
-  })().finally(() => {
+  }).finally(() => {
     refreshing = null;
   });
   return refreshing;
@@ -150,7 +178,7 @@ async function withAuth<T>(
 ): Promise<T> {
   if (options.auth === false) return send(options.token ?? null);
 
-  const run = () => send(options.token ?? getTokens()?.accessToken ?? null);
+  const run = () => send(options.token ?? getAccessToken());
   try {
     return await run();
   } catch (error) {

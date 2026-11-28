@@ -1,13 +1,13 @@
 import { request } from "@/shared/api/client";
-import { clearTokens, setTokens } from "@/shared/api/tokenStore";
+import { clearTokens, setAccessToken } from "@/shared/api/tokenStore";
 import { toUiPermissions } from "../model/permissionMap";
 import type { SessionUser } from "../model/session";
 
 export const MAX_CODE_ATTEMPTS = 5;
 
+/** The refresh token is not in the reply: the API sets it as an HttpOnly cookie. */
 interface LoginData {
   access_token: string;
-  refresh_token: string;
 }
 
 interface MfaChallenge {
@@ -31,7 +31,7 @@ export type LoginResult =
   | { kind: "mfa"; mfaToken: string; enrolled: boolean; emailCodeAvailable: boolean };
 
 function keepTokens(data: LoginData) {
-  setTokens({ accessToken: data.access_token, refreshToken: data.refresh_token });
+  setAccessToken(data.access_token);
 }
 
 export async function login(email: string, password: string): Promise<LoginResult> {
