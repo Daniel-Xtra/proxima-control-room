@@ -1,11 +1,8 @@
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
-import { getProviderBalances } from "./providerBalancesApi";
+import { getBalanceProviders } from "./providerBalancesApi";
 
-export const providerBalanceKeys = { list: ["provider-balances"] as const };
+export const providerBalanceKeys = { providers: ["provider-balances", "providers"] as const };
 
-/** Each load asks the providers, so it is not repeated just because the window gets focus. */
-export const useProviderBalances = () =>
-  useApiQuery(providerBalanceKeys.list, getProviderBalances, {
-    staleTime: 60_000,
-    refetchOnWindowFocus: false,
-  });
+/** The balances themselves are never cached: see useRevealedBalances. */
+export const useBalanceProviders = () =>
+  useApiQuery(providerBalanceKeys.providers, getBalanceProviders);
