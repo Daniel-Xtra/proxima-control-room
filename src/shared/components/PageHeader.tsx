@@ -13,6 +13,8 @@ interface PageHeaderProps {
   title: string;
   description?: string;
   actions?: ReactNode;
+  /** Lines the actions up with the page name instead of the bottom of the header. Phones still stack them. */
+  actionsBesideTitle?: boolean;
   /** Group › page, with links for everything but the current page. */
   crumbs?: Crumb[];
   /** Avatar or logo tile shown beside the title. */
@@ -67,6 +69,7 @@ export function PageHeader({
   title,
   description,
   actions,
+  actionsBesideTitle,
   crumbs,
   logo,
   meta,
@@ -87,7 +90,9 @@ export function PageHeader({
   return (
     <>
       {slot ? createPortal(trail, slot) : null}
-      <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <header
+        className={`mb-5 flex flex-wrap justify-between gap-3 ${actionsBesideTitle ? "items-start sm:flex-nowrap" : "items-end"}`}
+      >
         <div className="min-w-0">
           {slot ? null : trail ? <div className="mb-1">{trail}</div> : null}
           <div className="flex items-center gap-4">

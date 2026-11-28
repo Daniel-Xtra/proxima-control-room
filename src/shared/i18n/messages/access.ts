@@ -89,6 +89,7 @@ export const access = {
   "perm.staff:revoke_sessions": "Sign staff out of their sessions",
   "perm.roles:manage": "Create and edit roles",
   "perm.2fa:reset": "Reset a staff member's 2FA",
+  "perm.admin_auth:manage": "Manage admin sign-in settings",
 
   "conflict.sameRequest": "One role cannot both raise and approve the same type of request.",
   "conflict.selfAssign": "A role that creates roles must not also assign them.",

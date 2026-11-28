@@ -48,3 +48,26 @@ export function ProviderBalanceCard({ balance }: { balance: ProviderBalance }) {
     </article>
   );
 }
+
+/** A provider before a code has been entered: its name, and nothing about the money. */
+export function HiddenBalanceCard({ name, configured }: { name: string; configured: boolean }) {
+  return (
+    <article className="card flex min-w-0 flex-col gap-4 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="m-0 font-heading text-base font-semibold text-ink">{name}</h2>
+        <BalanceStateBadge status={configured ? "hidden" : "not_configured"} />
+      </div>
+      <div>
+        <p className="m-0 text-xs text-muted-text">{t("providerBalances.balance")}</p>
+        {configured ? (
+          <p className="m-0 mt-1 font-heading text-2xl font-semibold text-ink">
+            <span aria-hidden="true">{t("providerBalances.masked")}</span>
+            <span className="sr-only">{t("providerBalances.state.hidden")}</span>
+          </p>
+        ) : (
+          <p className="m-0 mt-1 text-sm text-ink">{t("providerBalances.notConfigured")}</p>
+        )}
+      </div>
+    </article>
+  );
+}

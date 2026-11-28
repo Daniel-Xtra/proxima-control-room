@@ -117,6 +117,7 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "staff:revoke_sessions": ["staff.session.revoke"],
   "roles:manage": ["role.manage"],
   "2fa:reset": ["staff.mfa_reset"],
+  "admin_auth:manage": ["settings.admin_auth.manage"],
 };
 
 export function toUiPermissions(granted: readonly string[]): Permission[] {

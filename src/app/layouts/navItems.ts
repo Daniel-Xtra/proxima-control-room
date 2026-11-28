@@ -13,6 +13,7 @@ import {
   Notepad,
   Plugs,
   Bank,
+  Fingerprint,
   Queue,
   UsersThree,
   PiggyBank,
@@ -136,6 +137,12 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "nav.approvalRules",
       },
       { id: "providers", to: "/settings/providers", icon: Plugs, label: "nav.providers" },
+      {
+        id: "auth-settings",
+        to: "/settings/admin-sign-in",
+        icon: Fingerprint,
+        label: "nav.authSettings",
+      },
       {
         id: "platform-config",
         to: "/settings/platform-config",

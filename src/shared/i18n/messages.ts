@@ -1,5 +1,6 @@
 import { access } from "./messages/access";
 import { auth } from "./messages/auth";
+import { authSettings } from "./messages/authSettings";
 import { broadcasts } from "./messages/broadcasts";
 import { bulk } from "./messages/bulk";
 import { common } from "./messages/common";
@@ -19,6 +20,7 @@ export const messages = {
   ...common,
   ...access,
   ...auth,
+  ...authSettings,
   ...customers,
   ...transactions,
   ...requests,

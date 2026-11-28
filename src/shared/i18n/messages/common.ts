@@ -119,6 +119,7 @@ export const common = {
   "nav.bulkTransfers": "Bulk transfers",
   "nav.platformWallets": "Platform wallets",
   "nav.providerBalances": "Provider balances",
+  "nav.authSettings": "Admin sign-in",
   "nav.group.payments": "Payments",
   "nav.banners": "Banners",
   "nav.broadcasts": "Broadcasts",
