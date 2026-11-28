@@ -82,6 +82,7 @@ export const access = {
   "perm.staff:view": "View staff directory",
   "perm.staff:invite": "Invite staff and manage invitations",
   "perm.provider:view": "View integration providers",
+  "perm.provider_balance:view": "View provider balances",
   "perm.provider:manage": "Request provider changes",
   "perm.staff:manage": "Request staff role, access and 2FA changes",
   "perm.staff_change:approve": "Approve staff changes",

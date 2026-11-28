@@ -69,6 +69,7 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "platform_wallet:view": ["platform_wallet.view"],
   "platform_wallet:topup_request": ["platform_wallet.topup.request"],
   "platform_wallet:topup_approve": ["platform_wallet.topup.approve"],
+  "provider_balance:view": ["provider.balance.view"],
 
   "compliance:view_alerts": ["risk.alert.view"],
   "compliance:manage_cases": ["risk.case.manage"],

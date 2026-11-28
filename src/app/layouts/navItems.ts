@@ -3,6 +3,7 @@ import {
   ClipboardText,
   Gauge,
   Hash,
+  Heartbeat,
   Image,
   IdentificationBadge,
   ListChecks,
@@ -11,6 +12,7 @@ import {
   Megaphone,
   Notepad,
   Plugs,
+  Bank,
   Queue,
   UsersThree,
   PiggyBank,
@@ -70,6 +72,12 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Vault,
         label: "nav.platformWallets",
       },
+      {
+        id: "provider-balances",
+        to: "/provider-balances",
+        icon: Bank,
+        label: "nav.providerBalances",
+      },
     ],
   },
   {
@@ -105,6 +113,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "system",
     label: "nav.group.system",
     items: [
+      { id: "service-status", to: "/system/status", icon: Heartbeat, label: "nav.serviceStatus" },
       { id: "jobs", to: "/system/jobs", icon: Queue, label: "nav.jobs" },
       {
         id: "wallet-numbers",
