@@ -40,6 +40,7 @@ export const NAV_ACCESS: NavAccess[] = [
   { id: "staff", label: "nav.staff", anyOf: ["staff:view"] },
   { id: "roles", label: "nav.roles", anyOf: ["staff:view"] },
   { id: "providers", label: "nav.providers", anyOf: ["provider:view"] },
+  { id: "auth-settings", label: "nav.authSettings", anyOf: ["admin_auth:manage"] },
   { id: "approval-rules", label: "nav.approvalRules", anyOf: ["approval_rules:view"] },
   { id: "platform-config", label: "nav.platformConfig", anyOf: ["config:view"] },
   { id: "savings-settings", label: "nav.savingsSettings", anyOf: ["savings:config_view"] },

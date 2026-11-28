@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ApprovalRulesPage, RoleEditorPage, RolesPage, StaffPage } from "@/features/access";
 import { PlatformConfigPage, ProvidersPage } from "@/features/platform-config";
 import { ProviderBalancesPage } from "@/features/provider-balances";
+import { AuthSettingsPage } from "@/features/auth-settings";
 import {
   AuthProvider,
   AcceptInvitationPage,
@@ -278,6 +279,14 @@ export function App() {
                 element={
                   <RequirePermission permission="provider_balance:view">
                     <ProviderBalancesPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="settings/admin-sign-in"
+                element={
+                  <RequirePermission permission="admin_auth:manage">
+                    <AuthSettingsPage />
                   </RequirePermission>
                 }
               />

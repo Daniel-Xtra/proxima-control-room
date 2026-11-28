@@ -90,6 +90,7 @@ export const PERMISSIONS_BY_MODULE = {
     "staff:revoke_sessions",
     "roles:manage",
     "2fa:reset",
+    "admin_auth:manage",
   ],
 } as const;
 
