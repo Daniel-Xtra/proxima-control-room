@@ -26,6 +26,7 @@ export const NAV_ACCESS: NavAccess[] = [
   { id: "savings", label: "nav.savings", anyOf: ["savings:view"] },
   { id: "bulk-transfers", label: "nav.bulkTransfers", anyOf: ["bulk_transfer:view"] },
   { id: "platform-wallets", label: "nav.platformWallets", anyOf: ["platform_wallet:view"] },
+  { id: "provider-balances", label: "nav.providerBalances", anyOf: ["provider_balance:view"] },
   { id: "banners", label: "nav.banners", anyOf: ["content:view"] },
   { id: "broadcasts", label: "nav.broadcasts", anyOf: ["content:view"] },
   { id: "broadcast-templates", label: "nav.templates", anyOf: ["content:view"] },

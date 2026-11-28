@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ApprovalRulesPage, RoleEditorPage, RolesPage, StaffPage } from "@/features/access";
 import { PlatformConfigPage, ProvidersPage } from "@/features/platform-config";
+import { ProviderBalancesPage } from "@/features/provider-balances";
 import {
   AuthProvider,
   AcceptInvitationPage,
@@ -269,6 +270,14 @@ export function App() {
                 element={
                   <RequirePermission permission="savings:config_view">
                     <SavingsSettingsPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="provider-balances"
+                element={
+                  <RequirePermission permission="provider_balance:view">
+                    <ProviderBalancesPage />
                   </RequirePermission>
                 }
               />

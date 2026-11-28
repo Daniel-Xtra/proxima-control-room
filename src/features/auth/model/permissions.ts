@@ -57,6 +57,7 @@ export const PERMISSIONS_BY_MODULE = {
     "platform_wallet:view",
     "platform_wallet:topup_request",
     "platform_wallet:topup_approve",
+    "provider_balance:view",
   ],
   compliance: ["compliance:view_alerts", "compliance:manage_cases", "compliance:manage_blocklist"],
   config: [
