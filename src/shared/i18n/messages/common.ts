@@ -126,6 +126,7 @@ export const common = {
   "nav.lockPolicy": "Account-lock policy",
   "nav.webhooks": "Webhook IP whitelist",
   "nav.audit": "Audit log",
+  "nav.serviceStatus": "Service status",
   "nav.jobs": "Jobs and queues",
   "nav.walletNumbers": "Account numbers",
   "nav.staff": "Staff",

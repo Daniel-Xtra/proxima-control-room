@@ -33,6 +33,7 @@ export const NAV_ACCESS: NavAccess[] = [
   { id: "lock-policy", label: "nav.lockPolicy", anyOf: ["security_policy:edit"] },
   { id: "webhooks", label: "nav.webhooks", anyOf: ["integrations:view"] },
   { id: "audit", label: "nav.audit", anyOf: ["audit_log:view"] },
+  { id: "service-status", label: "nav.serviceStatus", anyOf: ["queues:view"] },
   { id: "jobs", label: "nav.jobs", anyOf: ["webhook_delivery:view", "queues:view", "jobs:view"] },
   { id: "wallet-numbers", label: "nav.walletNumbers", anyOf: ["customer:view"] },
   { id: "staff", label: "nav.staff", anyOf: ["staff:view"] },

@@ -5,6 +5,7 @@ import { bulk } from "./messages/bulk";
 import { common } from "./messages/common";
 import { config } from "./messages/config";
 import { customers } from "./messages/customers";
+import { health } from "./messages/health";
 import { operations } from "./messages/operations";
 import { segments } from "./messages/segments";
 import { requests } from "./messages/requests";
@@ -27,6 +28,7 @@ export const messages = {
   ...segments,
   ...config,
   ...operations,
+  ...health,
 } as const;
 
 export type MessageKey = keyof typeof messages;

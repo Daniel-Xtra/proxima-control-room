@@ -28,7 +28,11 @@ import { OverviewPage } from "@/features/overview";
 import { RequestsPage } from "@/features/requests";
 import { AuditLogPage, LockPolicyPage, WebhookWhitelistPage } from "@/features/risk";
 import { SavingsPage, SavingsSettingsPage } from "@/features/savings";
-import { JobsQueuesPage, MissingAccountNumbersPage } from "@/features/system-health";
+import {
+  JobsQueuesPage,
+  MissingAccountNumbersPage,
+  ServiceStatusPage,
+} from "@/features/system-health";
 import { TransactionsPage } from "@/features/transactions";
 import { Toaster } from "@/shared/components/ui/Sonner";
 import { AppShell } from "./layouts/AppShell";
@@ -191,6 +195,14 @@ export function App() {
                 element={
                   <RequirePermission permission="audit_log:view">
                     <AuditLogPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="system/status"
+                element={
+                  <RequirePermission permission="queues:view">
+                    <ServiceStatusPage />
                   </RequirePermission>
                 }
               />

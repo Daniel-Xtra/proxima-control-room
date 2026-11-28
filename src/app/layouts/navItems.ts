@@ -3,6 +3,7 @@ import {
   ClipboardText,
   Gauge,
   Hash,
+  Heartbeat,
   Image,
   IdentificationBadge,
   ListChecks,
@@ -105,6 +106,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "system",
     label: "nav.group.system",
     items: [
+      { id: "service-status", to: "/system/status", icon: Heartbeat, label: "nav.serviceStatus" },
       { id: "jobs", to: "/system/jobs", icon: Queue, label: "nav.jobs" },
       {
         id: "wallet-numbers",

@@ -170,6 +170,19 @@ export function request<T>(path: string, options: RequestOptions = {}): Promise<
   return withAuth(options, (token) => execute<T>(path, options, token));
 }
 
+/** For public endpoints that answer with plain JSON instead of the envelope, such as the health checks. No token is sent. */
+export async function requestPlain<T>(path: string): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path), { headers: { Accept: "application/json" } });
+  } catch {
+    throw new ApiError(0, t("api.unreachable"));
+  }
+  const body = (await response.json().catch(() => null)) as T | null;
+  if (!response.ok || body === null) throw new ApiError(response.status, t("state.error.title"));
+  return body;
+}
+
 export interface DownloadedFile {
   blob: Blob;
   filename: string;
