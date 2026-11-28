@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { setAuditActor } from "@/shared/api/auditStore";
 import { onUnauthorized } from "@/shared/api/client";
-import { getTokens } from "@/shared/api/tokenStore";
+import { getAccessToken } from "@/shared/api/tokenStore";
 import { fetchSessionUser, logout } from "../api/authApi";
 import { SessionContext } from "../hooks/sessionContext";
 import type { SessionUser } from "../model/session";
@@ -23,7 +23,7 @@ function readStored(): SessionUser | null {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
     const user = raw ? (JSON.parse(raw) as SessionUser) : null;
     // A stored profile without tokens cannot call the API, so treat it as signed out.
-    if (user && !getTokens()) {
+    if (user && !getAccessToken()) {
       removeStored();
       return null;
     }

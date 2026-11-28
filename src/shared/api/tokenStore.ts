@@ -1,30 +1,28 @@
 /**
- * Access and refresh tokens for the admin API. They live in sessionStorage so a reload keeps the
- * session but closing the tab ends it, and fall back to memory when storage is blocked.
+ * The admin access token. It lives in sessionStorage so a reload keeps the session but closing the tab ends it, and
+ * falls back to memory when storage is blocked. The refresh token is not here: the API keeps it in an HttpOnly cookie
+ * that no script can read.
  */
-export interface Tokens {
-  accessToken: string;
-  refreshToken: string;
-}
-
 const KEY = "proxima.tokens";
-let memory: Tokens | null = null;
+let memory: string | null = null;
 
-export function getTokens(): Tokens | null {
+export function getAccessToken(): string | null {
   if (memory) return memory;
   try {
     const raw = window.sessionStorage.getItem(KEY);
-    memory = raw ? (JSON.parse(raw) as Tokens) : null;
+    memory = raw ? ((JSON.parse(raw) as { accessToken?: string }).accessToken ?? null) : null;
+    // Sessions saved before the cookie also held the refresh token. Rewrite them without it.
+    if (raw?.includes("refreshToken") && memory) setAccessToken(memory);
   } catch {
     memory = null;
   }
   return memory;
 }
 
-export function setTokens(tokens: Tokens) {
-  memory = tokens;
+export function setAccessToken(accessToken: string) {
+  memory = accessToken;
   try {
-    window.sessionStorage.setItem(KEY, JSON.stringify(tokens));
+    window.sessionStorage.setItem(KEY, JSON.stringify({ accessToken }));
   } catch {
     // The session still works in memory when storage is blocked.
   }
