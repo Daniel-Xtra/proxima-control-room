@@ -21,6 +21,7 @@ import { AuthLayout } from "../components/AuthLayout";
 import { LockoutCountdown } from "../components/LockoutCountdown";
 import { RecoveryCodes } from "../components/RecoveryCodes";
 import { ResendCode } from "../components/ResendCode";
+import { SetupKey } from "../components/SetupKey";
 import { useSession } from "../hooks/useSession";
 
 type Step = "credentials" | "deviceLocked" | "totp" | "enrol" | "confirm" | "recovery" | "done";
@@ -29,14 +30,6 @@ type Method = "app" | "recovery" | "email";
 const METHODS: Method[] = ["app", "recovery", "email"];
 /** The wait shown when the server locks something but does not say for how long. */
 const FALLBACK_LOCK_SECONDS = 15 * 60;
-
-/** Groups the secret in fours so it is easy to type into an authenticator app. */
-function groupKey(secret: string) {
-  return secret
-    .replace(/\s+/g, "")
-    .replace(/(.{4})/g, "$1 ")
-    .trim();
-}
 
 export function LoginPage() {
   const { signIn } = useSession();
@@ -407,9 +400,7 @@ export function LoginPage() {
             <summary className="cursor-pointer text-muted-text hover:text-ink">
               {t("auth.enrol.noScan")}
             </summary>
-            <p className="tabular m-0 mt-2 rounded-md bg-surface-muted px-3 py-2 font-medium break-all text-ink">
-              {groupKey(setupKey)}
-            </p>
+            <SetupKey secret={setupKey} />
           </details>
           <Button
             size="lg"
