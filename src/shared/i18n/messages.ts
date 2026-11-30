@@ -11,9 +11,12 @@ import { operations } from "./messages/operations";
 import { providerBalances } from "./messages/providerBalances";
 import { segments } from "./messages/segments";
 import { requests } from "./messages/requests";
+import { reports } from "./messages/reports";
+import { riskTools } from "./messages/riskTools";
 import { savings } from "./messages/savings";
 import { templates } from "./messages/templates";
 import { transactions } from "./messages/transactions";
+import { wallets } from "./messages/wallets";
 
 /** Every user-facing string. Sections live in ./messages/ and are merged here. */
 export const messages = {
@@ -33,6 +36,9 @@ export const messages = {
   ...operations,
   ...health,
   ...providerBalances,
+  ...wallets,
+  ...riskTools,
+  ...reports,
 } as const;
 
 export type MessageKey = keyof typeof messages;

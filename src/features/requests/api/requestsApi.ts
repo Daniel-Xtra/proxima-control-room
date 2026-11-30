@@ -1,5 +1,6 @@
 import { request } from "@/shared/api/client";
 import { fromApiAmount, toApiAmount } from "@/shared/api/money";
+import { t } from "@/shared/i18n/t";
 import type {
   AccountRequest,
   LimitDiff,
@@ -7,6 +8,7 @@ import type {
   RequestKind,
   RequestScope,
   RequestStatus,
+  RestrictionType,
   StaffAction,
 } from "../model/types";
 
@@ -123,7 +125,10 @@ function toRequest(a: Approval): AccountRequest {
     type: a.type,
     payload: a.payload ?? {},
     customerId: a.target_id,
-    customerName: a.customer_name ?? short(a.target_id),
+    customerName:
+      a.type === "FAILED_MESSAGE_REPLAY"
+        ? t("requests.target.failedJob", { id: a.target_id })
+        : (a.customer_name ?? short(a.target_id)),
     ...(STAFF_ACTION[a.type] ? { staffAction: STAFF_ACTION[a.type] } : {}),
     ...(a.payload.role_code ? { roleCode: a.payload.role_code } : {}),
     requestedById: a.maker_unique_identifier,
@@ -194,6 +199,8 @@ export interface NewRequest {
   customerId: string;
   reason: string;
   limits?: { dailyKobo: number; perTransactionKobo: number };
+  /** The risk case this came out of. */
+  caseId?: string;
 }
 
 const CREATE_PATH: Record<
@@ -216,6 +223,7 @@ export function createRequest(input: NewRequest) {
       headers: { "Idempotency-Key": crypto.randomUUID() },
       body: {
         reason: input.reason,
+        ...(input.caseId ? { case_id: input.caseId } : {}),
         ...(input.limits
           ? {
               daily_limit: toApiAmount(input.limits.dailyKobo),
@@ -225,6 +233,37 @@ export function createRequest(input: NewRequest) {
       },
     },
   );
+}
+
+export type NewRestrictionRequest = { customerId: string; reason: string } & (
+  { mode: "apply"; type: RestrictionType; caseId?: string } | { mode: "lift" }
+);
+
+export function createRestrictionRequest(input: NewRestrictionRequest) {
+  const path = input.mode === "apply" ? "restriction-requests" : "restriction-lift-requests";
+  return request<Approval>(`/admin/customers/${encodeURIComponent(input.customerId)}/${path}`, {
+    method: "POST",
+    headers: { "Idempotency-Key": crypto.randomUUID() },
+    body: {
+      reason: input.reason,
+      ...(input.mode === "apply"
+        ? { type: input.type, ...(input.caseId ? { case_id: input.caseId } : {}) }
+        : {}),
+    },
+  });
+}
+
+/** Asks for a failed job to be run again. Nothing is sent until a second person approves. */
+export function createReplayRequest(input: { failedJobId: string; reason: string }) {
+  return request<Approval>("/admin/approvals", {
+    method: "POST",
+    headers: { "Idempotency-Key": crypto.randomUUID() },
+    body: {
+      type: "FAILED_MESSAGE_REPLAY",
+      target_id: input.failedJobId,
+      reason: input.reason,
+    },
+  });
 }
 
 export function decideRequest(input: {

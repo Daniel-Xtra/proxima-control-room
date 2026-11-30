@@ -10,13 +10,6 @@ export interface LockPolicy {
   updatedAt: string;
 }
 
-export const DEFAULT_POLICY: Omit<LockPolicy, "updatedBy" | "updatedAt"> = {
-  enabled: true,
-  maxFailedAttempts: 5,
-  lockMinutes: 30,
-  resetWindowMinutes: 15,
-};
-
 interface LockRow {
   max_failed_attempts: number;
   lock_duration_minutes: number;
@@ -55,6 +48,11 @@ export async function saveLockPolicy(
       is_enabled: next.enabled,
     },
   });
+}
+
+/** The API owns the default values, so the screen never sends its own copy of them. */
+export async function resetLockPolicy() {
+  await request<LockRow>("/admin/account-lock-settings/reset-to-defaults", { method: "POST" });
 }
 
 export async function clearPolicyCache(_reason: string) {

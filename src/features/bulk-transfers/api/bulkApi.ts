@@ -177,6 +177,15 @@ export async function rejectFunding(id: string, reason: string): Promise<BulkBat
   return getBatch(id);
 }
 
+/** Withdraws a batch that has not started sending. */
+export async function cancelBatch(id: string, reason: string): Promise<BulkBatch> {
+  await request(`/admin/bulk-transfers/${encodeURIComponent(id)}/cancel`, {
+    method: "POST",
+    body: { reason },
+  });
+  return getBatch(id);
+}
+
 export async function retryFailed(id: string, reason: string): Promise<BulkBatch> {
   await request(`/admin/bulk-transfers/${encodeURIComponent(id)}/retry-failed`, {
     method: "POST",

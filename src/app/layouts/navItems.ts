@@ -1,5 +1,6 @@
 import {
   ChartBar,
+  ChartLine,
   ClipboardText,
   Gauge,
   Hash,
@@ -8,6 +9,7 @@ import {
   IdentificationBadge,
   ListChecks,
   Vault,
+  Wallet,
   Lock,
   Megaphone,
   Notepad,
@@ -18,6 +20,7 @@ import {
   UsersThree,
   PiggyBank,
   ShieldCheck,
+  Siren,
   Swap,
   SlidersHorizontal,
   UserGear,
@@ -45,7 +48,10 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     id: "main",
     label: null,
-    items: [{ id: "overview", to: "/", icon: Gauge, label: "nav.overview" }],
+    items: [
+      { id: "overview", to: "/", icon: Gauge, label: "nav.overview" },
+      { id: "reports", to: "/reports", icon: ChartLine, label: "nav.reports" },
+    ],
   },
   {
     id: "customers",
@@ -54,6 +60,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: "customers", to: "/customers", icon: Users, label: "nav.customers" },
       { id: "transactions", to: "/transactions", icon: Swap, label: "nav.transactions" },
       { id: "requests", to: "/requests", icon: ClipboardText, label: "nav.requests" },
+      { id: "wallets", to: "/wallets", icon: Wallet, label: "nav.wallets" },
       { id: "savings", to: "/savings", icon: PiggyBank, label: "nav.savings" },
     ],
   },
@@ -105,6 +112,7 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "risk",
     label: "nav.group.risk",
     items: [
+      { id: "monitoring", to: "/risk/monitoring", icon: Siren, label: "nav.monitoring" },
       { id: "lock-policy", to: "/risk/lock-policy", icon: Lock, label: "nav.lockPolicy" },
       { id: "webhooks", to: "/risk/webhook-whitelist", icon: WebhooksLogo, label: "nav.webhooks" },
       { id: "audit", to: "/risk/audit-log", icon: ShieldCheck, label: "nav.audit" },

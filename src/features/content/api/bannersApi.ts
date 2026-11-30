@@ -62,6 +62,54 @@ export async function saveBanner(draft: BannerDraft, id: string | null, _reason:
   return toBanner(row);
 }
 
+export type AnalyticsPeriod = "7" | "30" | "all";
+
+export interface BannerDay {
+  date: string;
+  views: number;
+  clicks: number;
+}
+
+interface AnalyticsResponse {
+  analytics: {
+    total_views: number;
+    total_clicks: number;
+    unique_viewers: number;
+    /** A percentage, not a fraction. */
+    click_through_rate: number;
+    views_by_day: BannerDay[];
+    interaction_breakdown: { type: string; count: number }[];
+  };
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export async function getBannerAnalytics(id: string, period: AnalyticsPeriod) {
+  const { analytics } = await request<AnalyticsResponse>(
+    `/admin/banners/${encodeURIComponent(id)}/analytics`,
+    {
+      query: {
+        start_date:
+          period === "all"
+            ? undefined
+            : new Date(Date.now() - Number(period) * DAY_MS).toISOString(),
+      },
+    },
+  );
+  return {
+    views: analytics.total_views,
+    clicks: analytics.total_clicks,
+    uniqueViewers: analytics.unique_viewers,
+    clickRate: analytics.click_through_rate,
+    // Newest first, as in other activity lists.
+    days: analytics.views_by_day.toReversed(),
+    // Views and clicks have their own figures; this keeps the rest, such as dismissals.
+    others: analytics.interaction_breakdown.filter(
+      (entry) => entry.type !== "view" && entry.type !== "click",
+    ),
+  };
+}
+
 export async function toggleBanner(id: string, _reason: string) {
   await request(`/admin/banners/${encodeURIComponent(id)}/toggle-status`, { method: "POST" });
 }

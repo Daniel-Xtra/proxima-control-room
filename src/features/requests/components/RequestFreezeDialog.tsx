@@ -8,10 +8,12 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   customer: { id: string; name: string; frozen: boolean };
+  /** Links the request to the risk case it came from. */
+  caseId?: string;
 }
 
 /** Maker step: staff raise the request, confirm with their authenticator, status becomes pending. */
-export function RequestFreezeDialog({ open, onOpenChange, customer }: Props) {
+export function RequestFreezeDialog({ open, onOpenChange, customer, caseId }: Props) {
   const queryClient = useQueryClient();
   const kind = customer.frozen ? "unfreeze" : "freeze";
 
@@ -33,6 +35,7 @@ export function RequestFreezeDialog({ open, onOpenChange, customer }: Props) {
           kind,
           customerId: customer.id,
           reason,
+          caseId,
         });
         await queryClient.invalidateQueries({ queryKey: requestKeys.all });
         return t("requests.submitted");

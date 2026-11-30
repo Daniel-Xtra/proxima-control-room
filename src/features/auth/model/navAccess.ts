@@ -11,6 +11,7 @@ export interface NavAccess {
 /** Single source for what each screen needs. The shell and the role preview both read it. */
 export const NAV_ACCESS: NavAccess[] = [
   { id: "overview", label: "nav.overview", anyOf: null },
+  { id: "reports", label: "nav.reports", anyOf: ["report:view", "report:view_finance"] },
   { id: "customers", label: "nav.customers", anyOf: ["customer:view"] },
   { id: "transactions", label: "nav.transactions", anyOf: ["transaction:view"] },
   {
@@ -21,8 +22,10 @@ export const NAV_ACCESS: NavAccess[] = [
       "freeze_request:initiate",
       "unfreeze_request:initiate",
       "limit_request:initiate",
+      "customer:restrict",
     ],
   },
+  { id: "wallets", label: "nav.wallets", anyOf: ["wallet:view"] },
   { id: "savings", label: "nav.savings", anyOf: ["savings:view"] },
   { id: "bulk-transfers", label: "nav.bulkTransfers", anyOf: ["bulk_transfer:view"] },
   { id: "platform-wallets", label: "nav.platformWallets", anyOf: ["platform_wallet:view"] },
@@ -31,6 +34,7 @@ export const NAV_ACCESS: NavAccess[] = [
   { id: "broadcasts", label: "nav.broadcasts", anyOf: ["content:view"] },
   { id: "broadcast-templates", label: "nav.templates", anyOf: ["content:view"] },
   { id: "audience-segments", label: "nav.segments", anyOf: ["content:view"] },
+  { id: "monitoring", label: "nav.monitoring", anyOf: ["compliance:view_alerts"] },
   { id: "lock-policy", label: "nav.lockPolicy", anyOf: ["security_policy:edit"] },
   { id: "webhooks", label: "nav.webhooks", anyOf: ["integrations:view"] },
   { id: "audit", label: "nav.audit", anyOf: ["audit_log:view"] },

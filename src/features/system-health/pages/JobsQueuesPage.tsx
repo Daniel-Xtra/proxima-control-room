@@ -3,6 +3,7 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/Tabs";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
+import { FailedJobs } from "../components/FailedJobs";
 import { QueueHealth } from "../components/QueueHealth";
 import { ScheduledJobs } from "../components/ScheduledJobs";
 import { WebhookDeliveries } from "../components/WebhookDeliveries";
@@ -12,6 +13,7 @@ const DEFAULTS = { tab: "" };
 const TABS = [
   { id: "deliveries", permission: "webhook_delivery:view", Panel: WebhookDeliveries },
   { id: "queues", permission: "queues:view", Panel: QueueHealth },
+  { id: "failed", permission: "webhook_delivery:view", Panel: FailedJobs },
   { id: "scheduled", permission: "jobs:view", Panel: ScheduledJobs },
 ] as const;
 

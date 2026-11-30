@@ -1,7 +1,9 @@
 import { ArrowRight } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { SourceAccountName } from "@/features/bulk-transfers";
-import { t } from "@/shared/i18n/t";
+import { messages } from "@/shared/i18n/messages";
+import { t, type MessageKey } from "@/shared/i18n/t";
 import { formatKobo, humanize } from "@/shared/lib/format";
 
 type Payload = Record<string, unknown>;
@@ -81,13 +83,70 @@ function bulkTransferRow(
   return null;
 }
 
+/** A wallet top-up is money: its amount is naira, shown as such, and its name is the wallet's. */
+function walletTopupRow(key: string, value: unknown): { name: string; value: ReactNode } | null {
+  if (key === "name") return { name: t("requests.details.wallet"), value: String(value) };
+  if (key === "amount") {
+    const naira = Number(value);
+    return Number.isFinite(naira)
+      ? { name: t("requests.details.amount"), value: formatKobo(Math.round(naira * 100)) }
+      : null;
+  }
+  return null;
+}
+
+/** A restriction is named in plain words: "debit only" on its own can be read either way. */
+function restrictionRow(key: string, value: unknown): { name: string; value: ReactNode } | null {
+  if (key !== "type" && key !== "replaces") return null;
+  const message = `customerTools.restriction.type.${String(value)}`;
+  return {
+    name: t(key === "type" ? "requests.details.restriction" : "requests.details.replaces"),
+    value: message in messages ? t(message as MessageKey) : plain(value),
+  };
+}
+
+/** The amount of a job to be run again is kobo, as the ledger holds it. */
+function replayRow(key: string, value: unknown): { name: string; value: ReactNode } | null {
+  if (key !== "amount") return null;
+  const kobo = Number(value);
+  return Number.isFinite(kobo)
+    ? { name: t("requests.details.amount"), value: formatKobo(kobo) }
+    : null;
+}
+
+const SPECIAL_ROWS: Partial<
+  Record<
+    string,
+    (key: string, value: unknown, payload: Payload) => { name: string; value: ReactNode } | null
+  >
+> = {
+  BULK_TRANSFER: bulkTransferRow,
+  PLATFORM_WALLET_TOPUP: walletTopupRow,
+  CUSTOMER_RESTRICT: restrictionRow,
+  CUSTOMER_UNRESTRICT: restrictionRow,
+  FAILED_MESSAGE_REPLAY: replayRow,
+};
+
 /** Rows for the card. A `previous` object turns the fields it names into "before → after". */
 function rowsFor(payload: Payload, type: string): Row[] {
   const previous = isObject(payload.previous) ? payload.previous : {};
   return Object.entries(payload)
-    .filter(([key]) => key !== "previous" && key !== "source_account_name")
+    .filter(
+      ([key]) => key !== "previous" && key !== "source_account_name" && key !== "restriction_id",
+    )
     .map(([key, value]) => {
-      const special = type === "BULK_TRANSFER" ? bulkTransferRow(key, value, payload) : null;
+      if (key === "case_id") {
+        return {
+          key,
+          name: t("requests.details.case"),
+          value: (
+            <Link className="underline" to={`/risk/cases/${String(value)}`}>
+              {t("monitoring.viewCase")}
+            </Link>
+          ),
+        };
+      }
+      const special = SPECIAL_ROWS[type]?.(key, value, payload);
       if (special) return { key, ...special };
       const changed = key in previous;
       return {
@@ -121,6 +180,10 @@ export function PayloadDetails({ payload, type }: { payload: Payload; type: stri
           </div>
         ))}
       </dl>
+      {type === "FAILED_MESSAGE_REPLAY" ? (
+        // The server refuses a job it can see was done. It cannot see money put right under another reference.
+        <p className="m-0 text-sm text-warning-text">{t("requests.details.replayCheck")}</p>
+      ) : null}
     </section>
   );
 }

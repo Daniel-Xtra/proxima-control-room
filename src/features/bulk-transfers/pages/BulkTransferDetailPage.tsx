@@ -10,7 +10,7 @@ import { Timeline, type TimelineEntry } from "@/shared/components/Timeline";
 import { Button } from "@/shared/components/ui/Button";
 import { t } from "@/shared/i18n/t";
 import { formatLagos } from "@/shared/lib/format";
-import { decideBatch, retryFailed } from "../api/bulkApi";
+import { cancelBatch, decideBatch, retryFailed } from "../api/bulkApi";
 import { bulkKeys, useBatch, useSourceName } from "../api/queries";
 import { BatchOverview } from "../components/BatchOverview";
 import { BatchPayeesTable } from "../components/BatchPayeesTable";
@@ -29,7 +29,7 @@ function BatchDetail({ batch }: { batch: BulkBatch }) {
   const queryClient = useQueryClient();
   const user = useCurrentUser();
   const can = useCan();
-  const [dialog, setDialog] = useState<"approved" | "rejected" | "retry" | null>(null);
+  const [dialog, setDialog] = useState<"approved" | "rejected" | "retry" | "cancel" | null>(null);
   const [openedAt] = useState(() => Date.now());
   // Only the person who chooses the account and the one who approves the payout see where it is paid from.
   const canFund = can("bulk_transfer:fund");
@@ -51,6 +51,10 @@ function BatchDetail({ batch }: { batch: BulkBatch }) {
   const pending = batch.status === "pending_approval";
   const canDecide = pending && can("bulk_transfer:approve");
   const canRetry = batch.status === "partially_failed" && can("bulk_transfer:approve");
+  // While approval is pending, only the person who raised that request (by choosing the account) may withdraw it.
+  const canCancel =
+    can("bulk_transfer:initiate") &&
+    (awaitingAccount || batch.status === "approved" || (pending && choseAccount));
   const refresh = () => queryClient.invalidateQueries({ queryKey: bulkKeys.all });
 
   const activity: TimelineEntry[] = [
@@ -113,6 +117,11 @@ function BatchDetail({ batch }: { batch: BulkBatch }) {
         meta={<BatchStatusBadge status={batch.status} />}
         actions={
           <>
+            {canCancel ? (
+              <Button variant="outline" onClick={() => setDialog("cancel")}>
+                {t("bulk.cancel")}
+              </Button>
+            ) : null}
             {canDecide ? (
               <>
                 <Button
@@ -191,6 +200,20 @@ function BatchDetail({ batch }: { batch: BulkBatch }) {
           });
           await refresh();
           return dialog === "approved" ? t("bulk.approve.done") : t("bulk.reject.done");
+        }}
+      />
+      <ActionDialog
+        open={dialog === "cancel"}
+        onOpenChange={(open) => !open && setDialog(null)}
+        title={t("bulk.cancel")}
+        description={batch.name}
+        impact={t("bulk.cancel.impact")}
+        confirmLabel={t("bulk.cancel")}
+        destructive
+        onConfirm={async ({ reason }) => {
+          await cancelBatch(batch.id, reason);
+          await refresh();
+          return t("bulk.cancel.done");
         }}
       />
       <ActionDialog

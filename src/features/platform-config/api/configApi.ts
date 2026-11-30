@@ -257,6 +257,28 @@ export async function requestFeeTurnOn(rule: TurnedOffFee["rule"], reason: strin
   });
 }
 
+/**
+ * What the live fee rules would charge, in kobo. The rule's own scope is read first and sent along, so the API
+ * looks for a fee for the same kind of charge; the newest rule covering the amount wins.
+ */
+export async function simulateFee(ruleId: number, amountKobo: number): Promise<number> {
+  const rule = await request<FeeRuleRow>(`/admin/fee-rules/${ruleId}`);
+  const result = await request<{ fee_amount: number }>("/admin/fee-rules/simulate", {
+    method: "POST",
+    body: {
+      code: rule.code,
+      amount: amountKobo,
+      transaction_type: rule.transaction_type ?? undefined,
+      channel: rule.channel ?? undefined,
+      customer_segment: rule.customer_segment ?? undefined,
+      biller_code: rule.biller_code ?? undefined,
+      business_id: rule.business_id ?? undefined,
+      product_code: rule.product_code ?? undefined,
+    },
+  });
+  return result.fee_amount;
+}
+
 export interface LimitChange {
   type: string;
   tier: string;

@@ -10,7 +10,7 @@ import { MoneyText } from "@/shared/components/MoneyText";
 import { Button } from "@/shared/components/ui/Button";
 import { t } from "@/shared/i18n/t";
 import { decideRequest } from "../api/requestsApi";
-import { APPROVE_PERMISSION, type AccountRequest } from "../model/types";
+import { approvePermission, type AccountRequest } from "../model/types";
 import { PayloadDetails } from "./PayloadDetails";
 import { requestLabel } from "./requestLabel";
 import { RequestStatusBadge } from "./RequestStatusBadge";
@@ -31,7 +31,7 @@ export function ReviewDrawer({ request, onClose }: Props) {
     request?.kind === "limit" &&
     request.limits !== undefined &&
     request.limits.requestedDailyKobo > user.approvalCeilingKobo;
-  const mayDecide = request ? can(APPROVE_PERMISSION[request.kind]) : false;
+  const mayDecide = request ? can(approvePermission(request)) : false;
   const blockedReason = isOwn
     ? t("requests.review.selfBlocked")
     : overCeiling

@@ -13,7 +13,7 @@ import { Timeline, type TimelineEntry } from "@/shared/components/Timeline";
 import { Button } from "@/shared/components/ui/Button";
 import { t } from "@/shared/i18n/t";
 import { formatCount, formatLagos } from "@/shared/lib/format";
-import { decideBroadcast } from "../api/broadcastsApi";
+import { cancelBroadcast, decideBroadcast } from "../api/broadcastsApi";
 import { broadcastKeys, useBroadcast } from "../api/queries";
 import {
   BroadcastStatusBadge,
@@ -40,6 +40,9 @@ function Detail({ broadcast }: { broadcast: Broadcast }) {
   const pending = broadcast.status === "pending_approval";
   const isOwn = broadcast.createdBy === user.name;
   const canDecide = pending && can("content:publish");
+  // While approval is pending, only the person who created it may withdraw it.
+  const canCancel = can("content:edit") && (broadcast.status === "scheduled" || (pending && isOwn));
+  const [cancelling, setCancelling] = useState(false);
   const sent = broadcast.status === "sent";
   const later = broadcast.scheduledFor && new Date(broadcast.scheduledFor).getTime() > openedAt;
   const rate = broadcast.recipientCount
@@ -89,16 +92,23 @@ function Detail({ broadcast }: { broadcast: Broadcast }) {
           </>
         }
         actions={
-          canDecide ? (
-            <>
-              <Button variant="outline" disabled={isOwn} onClick={() => setDialog("rejected")}>
-                {t("broadcasts.reject")}
+          <>
+            {canCancel ? (
+              <Button variant="outline" onClick={() => setCancelling(true)}>
+                {t("broadcasts.cancel")}
               </Button>
-              <Button disabled={isOwn} onClick={() => setDialog("approved")}>
-                {t("broadcasts.approve")}
-              </Button>
-            </>
-          ) : null
+            ) : null}
+            {canDecide ? (
+              <>
+                <Button variant="outline" disabled={isOwn} onClick={() => setDialog("rejected")}>
+                  {t("broadcasts.reject")}
+                </Button>
+                <Button disabled={isOwn} onClick={() => setDialog("approved")}>
+                  {t("broadcasts.approve")}
+                </Button>
+              </>
+            ) : null}
+          </>
         }
       />
 
@@ -204,6 +214,20 @@ function Detail({ broadcast }: { broadcast: Broadcast }) {
         </div>
       </div>
 
+      <ActionDialog
+        open={cancelling}
+        onOpenChange={setCancelling}
+        title={t("broadcasts.cancel")}
+        description={broadcast.name}
+        impact={t("broadcasts.cancel.impact")}
+        confirmLabel={t("broadcasts.cancel")}
+        destructive
+        onConfirm={async ({ reason }) => {
+          await cancelBroadcast(broadcast.id, reason);
+          await queryClient.invalidateQueries({ queryKey: broadcastKeys.all });
+          return t("broadcasts.cancel.done");
+        }}
+      />
       <ActionDialog
         open={dialog !== null}
         onOpenChange={(open) => !open && setDialog(null)}
