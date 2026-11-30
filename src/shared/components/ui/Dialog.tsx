@@ -107,7 +107,8 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex w-full shrink-0 flex-col-reverse items-stretch gap-3 border-t-[0.5px] border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-8 [&_button]:h-14 [&_button]:min-w-0 [&_button]:flex-1 [&_button]:basis-0 [&_button]:rounded-sm [&_button]:p-5 [&_button]:text-sm/[19.6px] [&_button]:font-semibold",
+        // Buttons share the width only when side by side: in the stacked layout, flex-1 and basis-0 would act on their height.
+        "flex w-full shrink-0 flex-col-reverse items-stretch gap-3 border-t-[0.5px] border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-8 [&_button]:h-14 [&_button]:min-w-0 sm:[&_button]:flex-1 sm:[&_button]:basis-0 [&_button]:rounded-sm [&_button]:p-5 [&_button]:text-sm/[19.6px] [&_button]:font-semibold",
         className,
       )}
       {...props}
