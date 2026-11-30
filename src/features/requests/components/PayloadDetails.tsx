@@ -81,13 +81,35 @@ function bulkTransferRow(
   return null;
 }
 
+/** A wallet top-up is money: its amount is naira, shown as such, and its name is the wallet's. */
+function walletTopupRow(key: string, value: unknown): { name: string; value: ReactNode } | null {
+  if (key === "name") return { name: t("requests.details.wallet"), value: String(value) };
+  if (key === "amount") {
+    const naira = Number(value);
+    return Number.isFinite(naira)
+      ? { name: t("requests.details.amount"), value: formatKobo(Math.round(naira * 100)) }
+      : null;
+  }
+  return null;
+}
+
+const SPECIAL_ROWS: Partial<
+  Record<
+    string,
+    (key: string, value: unknown, payload: Payload) => { name: string; value: ReactNode } | null
+  >
+> = {
+  BULK_TRANSFER: bulkTransferRow,
+  PLATFORM_WALLET_TOPUP: walletTopupRow,
+};
+
 /** Rows for the card. A `previous` object turns the fields it names into "before → after". */
 function rowsFor(payload: Payload, type: string): Row[] {
   const previous = isObject(payload.previous) ? payload.previous : {};
   return Object.entries(payload)
     .filter(([key]) => key !== "previous" && key !== "source_account_name")
     .map(([key, value]) => {
-      const special = type === "BULK_TRANSFER" ? bulkTransferRow(key, value, payload) : null;
+      const special = SPECIAL_ROWS[type]?.(key, value, payload);
       if (special) return { key, ...special };
       const changed = key in previous;
       return {

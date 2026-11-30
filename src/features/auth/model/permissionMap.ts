@@ -35,6 +35,8 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
     "customer.password_reset.approve",
     "txn.reversal.approve",
     "txn.refund.approve",
+    // Wallet top-ups have no screen of their own for the decision: they are approved under Requests.
+    "platform_wallet.topup.approve",
     "staff.change_role",
     "staff.mfa_reset",
     "staff.disable",

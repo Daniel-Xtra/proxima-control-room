@@ -118,4 +118,6 @@ export const requests = {
   "requests.details.totalAmount": "Total amount",
   "requests.details.fee": "Fees",
   "requests.details.payFrom": "Pay from",
+  "requests.details.amount": "Amount",
+  "requests.details.wallet": "Wallet",
 } as const;

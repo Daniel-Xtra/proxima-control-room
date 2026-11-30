@@ -65,7 +65,7 @@ export interface RequestFilters {
   customerId?: string;
 }
 
-export const APPROVE_PERMISSION: Record<RequestKind, Permission> = {
+const APPROVE_PERMISSION: Record<RequestKind, Permission> = {
   freeze: "freeze_request:approve",
   unfreeze: "unfreeze_request:approve",
   limit: "limit_request:approve",
@@ -77,6 +77,16 @@ export const APPROVE_PERMISSION: Record<RequestKind, Permission> = {
   staff: "staff_change:approve",
   other: "request:view_all",
 };
+
+/** Types listed under "other" that need their own permission to decide, not just any approver's. */
+const APPROVE_PERMISSION_BY_TYPE: Partial<Record<string, Permission>> = {
+  PLATFORM_WALLET_TOPUP: "platform_wallet:topup_approve",
+};
+
+/** What an admin needs to approve or reject this request. */
+export function approvePermission(request: Pick<AccountRequest, "kind" | "type">): Permission {
+  return APPROVE_PERMISSION_BY_TYPE[request.type] ?? APPROVE_PERMISSION[request.kind];
+}
 
 export const INITIATE_PERMISSION: Record<RequestKind, Permission> = {
   freeze: "freeze_request:initiate",
