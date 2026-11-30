@@ -13,9 +13,9 @@ import { Switch } from "@/shared/components/ui/Switch";
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
 import { t } from "@/shared/i18n/t";
 import {
-  DEFAULT_POLICY,
   clearPolicyCache,
   getLockPolicy,
+  resetLockPolicy,
   saveLockPolicy,
   type LockPolicy,
 } from "../api/riskApi";
@@ -134,8 +134,8 @@ function PolicyForm({ policy }: { policy: LockPolicy }) {
         impact={t("lockPolicy.reset.impact")}
         confirmLabel={t("lockPolicy.reset")}
         destructive
-        onConfirm={async ({ reason }) => {
-          await saveLockPolicy(DEFAULT_POLICY, user.name, reason);
+        onConfirm={async () => {
+          await resetLockPolicy();
           await refresh();
           return t("lockPolicy.saved");
         }}

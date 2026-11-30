@@ -6,6 +6,7 @@ import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
 import { usePlatformConfig } from "../api/queries";
 import { BillServicesPanel } from "../components/BillServicesPanel";
+import { FeeSimulator } from "../components/FeeSimulator";
 import { FeesPanel } from "../components/FeesPanel";
 import { KillSwitchesPanel } from "../components/KillSwitchesPanel";
 import { LimitsPanel } from "../components/LimitsPanel";
@@ -62,6 +63,7 @@ export function PlatformConfigPage() {
                 {pending("fee")}
                 <FeesPanel fees={config.fees} editable={can("config:edit")} />
                 <TurnedOffFees editable={can("config:edit")} />
+                <FeeSimulator fees={config.fees} />
               </TabsContent>
               <TabsContent value="limits" className="flex flex-col gap-4">
                 {pending("limit")}

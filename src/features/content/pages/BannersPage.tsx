@@ -1,4 +1,4 @@
-import { PencilSimple, Plus, Trash } from "@phosphor-icons/react";
+import { ChartBar, PencilSimple, Plus, Trash } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Can, useCan } from "@/features/auth";
@@ -14,6 +14,7 @@ import { useApiQuery } from "@/shared/hooks/useApiQuery";
 import { t } from "@/shared/i18n/t";
 import { formatCount } from "@/shared/lib/format";
 import { deleteBanner, listBanners, toggleBanner } from "../api/bannersApi";
+import { BannerAnalyticsDialog } from "../components/BannerAnalyticsDialog";
 import { BannerFormDialog } from "../components/BannerFormDialog";
 import type { Banner } from "../model/types";
 
@@ -25,6 +26,7 @@ export function BannersPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [toggling, setToggling] = useState<Banner | null>(null);
   const [deleting, setDeleting] = useState<Banner | null>(null);
+  const [measuring, setMeasuring] = useState<Banner | null>(null);
   const canEdit = can("content:edit");
   const canPublish = can("content:publish");
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["banners"] });
@@ -123,6 +125,15 @@ export function BannersPage() {
                         <Button
                           variant="ghost"
                           size="icon-lg"
+                          aria-label={t("banners.analytics.named", { title: r.title })}
+                          title={t("banners.analytics.title")}
+                          onClick={() => setMeasuring(r)}
+                        >
+                          <ChartBar aria-hidden="true" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon-lg"
                           aria-label={t("banners.editNamed", { title: r.title })}
                           onClick={() => {
                             setEditing(r);
@@ -147,6 +158,10 @@ export function BannersPage() {
           )}
         </AsyncBody>
       </SectionCard>
+
+      {measuring ? (
+        <BannerAnalyticsDialog banner={measuring} onClose={() => setMeasuring(null)} />
+      ) : null}
 
       <BannerFormDialog
         key={`${editing?.id ?? "new"}-${formOpen}`}

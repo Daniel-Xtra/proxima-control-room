@@ -3,6 +3,15 @@ export const config = {
   "config.description":
     "What the platform charges, how much customers can move, and the switches that stop a service.",
   "config.section.fees": "Fees",
+  "config.simulate.title": "Test a fee",
+  "config.simulate.description":
+    "See what the live rules charge for an amount. Changes waiting for approval are not included.",
+  "config.simulate.fee": "Fee",
+  "config.simulate.choose": "Choose a fee",
+  "config.simulate.amount": "Transaction amount (₦)",
+  "config.simulate.submit": "Calculate fee",
+  "config.simulate.result": "A fee of {fee} applies to {amount}.",
+  "config.simulate.none": "No fee applies to {amount}.",
   "config.section.limits": "Transaction limits",
   "config.section.switches": "Kill switches",
 

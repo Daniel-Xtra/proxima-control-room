@@ -150,6 +150,15 @@ export async function decideBroadcast(input: {
   return getBroadcast(input.id);
 }
 
+/** Withdraws a broadcast that has not started sending. */
+export async function cancelBroadcast(id: string, reason: string): Promise<Broadcast> {
+  await request(`/admin/broadcasts/${encodeURIComponent(id)}/cancel`, {
+    method: "POST",
+    body: { reason },
+  });
+  return getBroadcast(id);
+}
+
 interface TemplateRow {
   id: string;
   name: string;

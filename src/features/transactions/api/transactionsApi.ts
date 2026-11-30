@@ -3,7 +3,12 @@ import { humanize } from "@/shared/lib/format";
 import { request, requestFile, type Page } from "@/shared/api/client";
 import { fromApiAmount, toApiAmount } from "@/shared/api/money";
 import type {
+  AgeBucket,
   ProviderRecord,
+  QueueFilters,
+  QueueItem,
+  QueueKind,
+  QueueName,
   Transaction,
   TransactionDetail,
   TransactionFilters,
@@ -171,6 +176,55 @@ export async function requeryTransaction(kind: string, reference: string) {
     `/admin/transactions/${encodeURIComponent(kind)}/${encodeURIComponent(reference)}/requery`,
     { method: "POST" },
   );
+}
+
+interface QueueRowView {
+  kind: QueueKind;
+  reference: string;
+  amount: number;
+  amount_unit?: string;
+  processor: string | null;
+  age_minutes: number;
+  created_at: string;
+  has_provider_reference: boolean;
+  provider_message: string | null;
+  detail: { bank?: string; bill_type?: string; account?: string; customer?: string };
+}
+
+export async function getTransactionQueue(queue: QueueName, filters: QueueFilters) {
+  const result = await request<{
+    data: QueueRowView[];
+    total: number;
+    page: number;
+    limit: number;
+    summary?: { by_age_bucket: Record<AgeBucket, number> };
+  }>(`/admin/transactions/queues/${queue}`, {
+    query: {
+      kind: filters.kind === "all" ? undefined : filters.kind,
+      age_bucket: filters.age === "all" ? undefined : filters.age,
+      since_days: queue === "failed-unreversed" ? Number(filters.days) : undefined,
+      page: filters.page,
+      limit: filters.limit,
+    },
+  });
+  return {
+    items: result.data.map((row): QueueItem => ({
+      kind: row.kind,
+      reference: row.reference,
+      amountKobo: fromApiAmount(row.amount, row.amount_unit),
+      processor: row.processor ?? "",
+      message: row.provider_message ?? "",
+      ageMinutes: row.age_minutes,
+      createdAt: row.created_at,
+      canRequery: row.kind === "bill_payment" || row.has_provider_reference,
+      target: row.detail.bank ?? row.detail.bill_type ?? "",
+      account: row.detail.account ?? row.detail.customer ?? "",
+    })),
+    total: result.total,
+    page: result.page,
+    limit: result.limit,
+    ages: result.summary?.by_age_bucket,
+  };
 }
 
 const idempotency = () => ({ "Idempotency-Key": crypto.randomUUID() });

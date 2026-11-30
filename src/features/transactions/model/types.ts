@@ -62,3 +62,33 @@ export interface TransactionFilters {
   page: number;
   limit: number;
 }
+
+export const AGE_BUCKETS = ["under_15m", "15_60m", "1_24h", "over_24h"] as const;
+export type AgeBucket = (typeof AGE_BUCKETS)[number];
+export type QueueName = "pending" | "failed-unreversed";
+export type QueueKind = "bank_transfer" | "bill_payment";
+
+export interface QueueFilters {
+  kind: QueueKind | "all";
+  age: AgeBucket | "all";
+  /** How far back to look, in days. Only the failed-and-not-reversed queue uses it. */
+  days: string;
+  page: number;
+  limit: number;
+}
+
+export interface QueueItem {
+  kind: QueueKind;
+  reference: string;
+  amountKobo: number;
+  processor: string;
+  message: string;
+  ageMinutes: number;
+  createdAt: string;
+  /** A bank transfer can only be rechecked once the provider has given it a reference. */
+  canRequery: boolean;
+  /** The bank, or the kind of bill. */
+  target: string;
+  /** The beneficiary or biller customer, already masked by the API. */
+  account: string;
+}
