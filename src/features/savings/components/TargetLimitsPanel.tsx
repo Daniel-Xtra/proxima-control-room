@@ -1,3 +1,4 @@
+import { PencilSimple } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { ActionDialog } from "@/shared/components/ActionDialog";
@@ -92,7 +93,8 @@ export function TargetLimitsPanel({ product, editable }: Props) {
       flush
       actions={
         editable && limits ? (
-          <Button variant="outline" onClick={begin}>
+          <Button variant="outline" size="sm" onClick={begin}>
+            <PencilSimple aria-hidden="true" />
             {t("savingsSettings.edit")}
           </Button>
         ) : null
