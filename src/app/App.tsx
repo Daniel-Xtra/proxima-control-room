@@ -27,9 +27,17 @@ import {
 import { BannersPage } from "@/features/content";
 import { CustomerDetailPage, CustomersPage, UpgradeRequestsPage } from "@/features/customers";
 import { OverviewPage } from "@/features/overview";
+import { ReportsPage } from "@/features/reports";
 import { RequestsPage } from "@/features/requests";
-import { AuditLogPage, LockPolicyPage, WebhookWhitelistPage } from "@/features/risk";
+import {
+  AuditLogPage,
+  CaseDetailPage,
+  LockPolicyPage,
+  MonitoringPage,
+  WebhookWhitelistPage,
+} from "@/features/risk";
 import { SavingsPage, SavingsSettingsPage } from "@/features/savings";
+import { WalletsPage } from "@/features/wallets";
 import {
   JobsQueuesPage,
   MissingAccountNumbersPage,
@@ -55,6 +63,14 @@ export function App() {
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route element={<AppShell />}>
               <Route index element={<OverviewPage />} />
+              <Route
+                path="reports"
+                element={
+                  <RequirePermission permission={["report:view", "report:view_finance"]}>
+                    <ReportsPage />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="customers"
                 element={
@@ -88,6 +104,14 @@ export function App() {
                 }
               />
               <Route path="requests" element={<RequestsPage />} />
+              <Route
+                path="wallets"
+                element={
+                  <RequirePermission permission="wallet:view">
+                    <WalletsPage />
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="savings"
                 element={
@@ -173,6 +197,22 @@ export function App() {
                 element={
                   <RequirePermission permission="content:view">
                     <BannersPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="risk/monitoring"
+                element={
+                  <RequirePermission permission="compliance:view_alerts">
+                    <MonitoringPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="risk/cases/:id"
+                element={
+                  <RequirePermission permission="compliance:view_alerts">
+                    <CaseDetailPage />
                   </RequirePermission>
                 }
               />

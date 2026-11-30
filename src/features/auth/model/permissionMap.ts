@@ -15,6 +15,9 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "customer:reset_password": ["customer.password_reset.request"],
   "customer:unlock": ["customer.unlock_login.request"],
   "customer:restrict": ["customer.restrict.request"],
+  "customer:restrict_approve": ["customer.restrict.approve"],
+  "support_note:view": ["customer.note.view"],
+  "support_note:create": ["customer.note.create"],
   "customer:deactivate": [],
   // The backend code predates this action: it was granted for the BankOne repair it replaced.
   "customer:request_account_number": ["customer.bankone_repair.execute"],
@@ -33,6 +36,8 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
     "customer.limit_change.approve",
     "customer.unlock_login.approve",
     "customer.password_reset.approve",
+    "customer.restrict.approve",
+    "ops.dlq.replay.approve",
     "txn.reversal.approve",
     "txn.refund.approve",
     // Wallet top-ups have no screen of their own for the decision: they are approved under Requests.
@@ -43,6 +48,7 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   ],
 
   "transaction:view": ["txn.view"],
+  "wallet:view": ["wallet.view"],
   "transaction:export": ["txn.export"],
   "transaction:requery": ["txn.requery"],
   "transaction:reverse": ["txn.reversal.request"],
@@ -74,7 +80,9 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "provider_balance:view": ["provider.balance.view"],
 
   "compliance:view_alerts": ["risk.alert.view"],
+  "compliance:manage_alerts": ["risk.alert.manage"],
   "compliance:manage_cases": ["risk.case.manage"],
+  "compliance:manage_risk_level": ["risk.flag.manage"],
   "compliance:manage_blocklist": [],
 
   "config:view": ["fee.view", "provider.view"],
@@ -97,6 +105,7 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "content:publish": ["banner.manage", "broadcast.approve"],
 
   "report:view": ["report.compliance.generate"],
+  "report:view_finance": ["report.finance.view"],
   "report:schedule": [],
   "report:export": [],
 
@@ -106,7 +115,11 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
   "webhook_delivery:view": ["ops.dlq.inspect"],
   "queues:view": ["ops.queue.view"],
   "jobs:view": ["ops.cron.view"],
+  "jobs:run": ["ops.cron.run"],
   "queues:manage": ["ops.dlq.replay.request"],
+  // The server guards a webhook resend and a job replay request with the same code.
+  "failed_job:replay": ["ops.dlq.replay.request"],
+  "failed_job:replay_approve": ["ops.dlq.replay.approve"],
   "security_policy:edit": ["settings.account_lock.manage"],
 
   "staff:view": ["staff.view"],

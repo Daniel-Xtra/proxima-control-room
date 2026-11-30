@@ -115,6 +115,8 @@ export interface ScheduledJob {
   lastDurationMs: number | null;
   lastError: string | null;
   lastSucceededAt: string | null;
+  /** Whether an admin may start this job by hand. */
+  runNow: boolean;
 }
 
 export async function getScheduledJobs() {
@@ -129,6 +131,7 @@ export async function getScheduledJobs() {
       last_duration_ms: number | null;
       last_error: string | null;
       last_succeeded_at: string | null;
+      run_now?: boolean;
     }[];
   }>("/admin/system/cron");
   const jobs: ScheduledJob[] = result.jobs.map((job) => ({
@@ -140,6 +143,15 @@ export async function getScheduledJobs() {
     lastDurationMs: job.last_duration_ms,
     lastError: job.last_error,
     lastSucceededAt: job.last_succeeded_at,
+    runNow: job.run_now === true,
   }));
   return { timezone: result.timezone, jobs };
+}
+
+/** Starts a check before its scheduled time. Needs a fresh authenticator code first. */
+export async function runScheduledJob(key: string, reason: string) {
+  await request<unknown>(`/admin/system/cron/${encodeURIComponent(key)}/run`, {
+    method: "POST",
+    body: { reason },
+  });
 }

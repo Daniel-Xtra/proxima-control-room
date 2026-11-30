@@ -10,6 +10,9 @@ export const PERMISSIONS_BY_MODULE = {
     "customer:reset_password",
     "customer:unlock",
     "customer:restrict",
+    "customer:restrict_approve",
+    "support_note:view",
+    "support_note:create",
     "customer:deactivate",
     "customer:request_account_number",
   ],
@@ -26,6 +29,7 @@ export const PERMISSIONS_BY_MODULE = {
   ],
   transactions: [
     "transaction:view",
+    "wallet:view",
     "transaction:export",
     "transaction:requery",
     "transaction:reverse",
@@ -59,7 +63,13 @@ export const PERMISSIONS_BY_MODULE = {
     "platform_wallet:topup_approve",
     "provider_balance:view",
   ],
-  compliance: ["compliance:view_alerts", "compliance:manage_cases", "compliance:manage_blocklist"],
+  compliance: [
+    "compliance:view_alerts",
+    "compliance:manage_alerts",
+    "compliance:manage_cases",
+    "compliance:manage_risk_level",
+    "compliance:manage_blocklist",
+  ],
   config: [
     "config:view",
     "config:edit",
@@ -69,7 +79,7 @@ export const PERMISSIONS_BY_MODULE = {
     "approval_rules:manage",
   ],
   content: ["content:view", "content:edit", "content:publish"],
-  reports: ["report:view", "report:schedule", "report:export"],
+  reports: ["report:view", "report:view_finance", "report:schedule", "report:export"],
   platform: [
     "audit_log:view",
     "integrations:view",
@@ -79,7 +89,10 @@ export const PERMISSIONS_BY_MODULE = {
     "webhook_delivery:view",
     "queues:view",
     "jobs:view",
+    "jobs:run",
     "queues:manage",
+    "failed_job:replay",
+    "failed_job:replay_approve",
     "security_policy:edit",
   ],
   staff: [
@@ -116,6 +129,8 @@ export const CONFLICTS: { a: Permission; b: Permission; reason: MessageKey }[] =
   { a: "unfreeze_request:initiate", b: "unfreeze_request:approve", reason: "conflict.sameRequest" },
   { a: "limit_request:initiate", b: "limit_request:approve", reason: "conflict.sameRequest" },
   { a: "bulk_transfer:initiate", b: "bulk_transfer:approve", reason: "conflict.sameRequest" },
+  { a: "customer:restrict", b: "customer:restrict_approve", reason: "conflict.sameRequest" },
+  { a: "failed_job:replay", b: "failed_job:replay_approve", reason: "conflict.sameRequest" },
   {
     a: "platform_wallet:topup_request",
     b: "platform_wallet:topup_approve",

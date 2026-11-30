@@ -11,6 +11,8 @@ export type RequestKind =
   | "refund"
   | "staff"
   | "other";
+export const RESTRICTION_TYPES = ["debit_only", "credit_only", "full"] as const;
+export type RestrictionType = (typeof RESTRICTION_TYPES)[number];
 export type StaffAction = "disable" | "enable" | "role" | "mfa_reset" | "password_reset";
 export type RequestStatus =
   "pending" | "approved" | "rejected" | "cancelled" | "expired" | "failed";
@@ -81,6 +83,9 @@ const APPROVE_PERMISSION: Record<RequestKind, Permission> = {
 /** Types listed under "other" that need their own permission to decide, not just any approver's. */
 const APPROVE_PERMISSION_BY_TYPE: Partial<Record<string, Permission>> = {
   PLATFORM_WALLET_TOPUP: "platform_wallet:topup_approve",
+  CUSTOMER_RESTRICT: "customer:restrict_approve",
+  CUSTOMER_UNRESTRICT: "customer:restrict_approve",
+  FAILED_MESSAGE_REPLAY: "failed_job:replay_approve",
 };
 
 /** What an admin needs to approve or reject this request. */

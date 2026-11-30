@@ -26,6 +26,9 @@ import { ResetPasswordDialog, UnlockLoginDialog } from "../components/CustomerAc
 import { CustomerActivity } from "../components/CustomerActivity";
 import { CustomerHeader } from "../components/CustomerHeader";
 import { CustomerKycTab } from "../components/CustomerKycTab";
+import { CustomerNotesTab } from "../components/CustomerNotesTab";
+import { CustomerRiskTab } from "../components/CustomerRiskTab";
+import { RestrictionNotice } from "../components/RestrictionNotice";
 import { CustomerSecurityTab } from "../components/CustomerSecurityTab";
 import { CustomerSummaryTab } from "../components/CustomerSummaryTab";
 import type { Customer } from "../model/types";
@@ -38,6 +41,8 @@ const TABS = [
   "security",
   "requests",
   "activity",
+  "risk",
+  "notes",
 ] as const;
 type DialogId = "freeze" | "limit" | "reset" | "unlock" | "statement" | null;
 
@@ -55,7 +60,8 @@ function CustomerDetail({ customer }: { customer: Customer }) {
   const [params, setParams] = useSearchParams();
   const [dialog, setDialog] = useState<DialogId>(null);
   const requested = params.get("tab");
-  const tab = TABS.find((candidate) => candidate === requested) ?? "summary";
+  const tabs = TABS.filter((candidate) => candidate !== "notes" || can("support_note:view"));
+  const tab = tabs.find((candidate) => candidate === requested) ?? "summary";
   const frozen = customer.status === "frozen";
   const close = (open: boolean) => !open && setDialog(null);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -155,6 +161,8 @@ function CustomerDetail({ customer }: { customer: Customer }) {
         }
       />
 
+      <RestrictionNotice customerId={customer.id} />
+
       <CustomerActivity customer={customer} />
 
       {/* The top margin keeps the tab names clear of the fixed header when scrolled to. */}
@@ -162,7 +170,7 @@ function CustomerDetail({ customer }: { customer: Customer }) {
       <Tabs value={tab} onValueChange={(value) => setParams({ tab: value }, { replace: true })}>
         {/* One row that scrolls sideways when the screen is too narrow for every name. */}
         <TabsList ref={tabListRef} className="max-sm:[scrollbar-width:none]!">
-          {TABS.map((id) => (
+          {tabs.map((id) => (
             <TabsTrigger key={id} value={id}>
               {t(`customers.tab.${id}`)}
             </TabsTrigger>
@@ -189,6 +197,14 @@ function CustomerDetail({ customer }: { customer: Customer }) {
         <TabsContent value="activity">
           <CustomerActivityPanel customerId={customer.id} />
         </TabsContent>
+        <TabsContent value="risk">
+          <CustomerRiskTab customer={customer} />
+        </TabsContent>
+        {can("support_note:view") ? (
+          <TabsContent value="notes">
+            <CustomerNotesTab customer={customer} />
+          </TabsContent>
+        ) : null}
       </Tabs>
 
       <RequestFreezeDialog

@@ -114,10 +114,16 @@ export const requests = {
   "requests.details.title": "Request details",
   "requests.details.yes": "Yes",
   "requests.details.no": "No",
+  "requests.details.restriction": "Restriction",
+  "requests.details.replaces": "Replaces",
+  "requests.details.case": "Risk case",
   "requests.details.payees": "Payees",
   "requests.details.totalAmount": "Total amount",
   "requests.details.fee": "Fees",
   "requests.details.payFrom": "Pay from",
   "requests.details.amount": "Amount",
   "requests.details.wallet": "Wallet",
+  "requests.target.failedJob": "Failed job {id}",
+  "requests.details.replayCheck":
+    "Before approving, check that this was not already put right by hand, for example with a refund or a manual credit. The system cannot detect that, and the money would move twice.",
 } as const;

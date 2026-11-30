@@ -173,7 +173,8 @@ export const operations = {
   "audit.col.status": "Outcome",
 
   "jobs.title": "Jobs and queues",
-  "jobs.description": "Background work: webhook deliveries, message queues and scheduled jobs.",
+  "jobs.description":
+    "Background work: webhook deliveries, message queues, failed jobs and scheduled jobs.",
   "jobs.tab.deliveries": "Webhook deliveries",
   "jobs.tab.queues": "Queues",
   "jobs.tab.scheduled": "Scheduled jobs",
@@ -219,7 +220,7 @@ export const operations = {
   "jobs.delivery.payload.note":
     "This is what was queued. Personal details are masked and secrets are hidden. Each view is recorded in the audit log.",
   "jobs.queue.description":
-    "A failed-message queue only fills if the message broker is set up to send failures to it.",
+    "A failed-message queue only fills if the message broker is set up to send failures to it, so zero does not mean nothing failed. The Failed jobs tab lists what the workers gave up on.",
   "jobs.queue.unavailable": "Queue information is not available",
   "jobs.queue.checkedAt": "Checked",
   "jobs.queue.stat.waiting": "Messages waiting",
@@ -238,6 +239,11 @@ export const operations = {
   "jobs.cron.description":
     "The latest run of each job. Completed means the job reached the end; single items inside it may still have failed.",
   "jobs.cron.col.job": "Job",
+  "jobs.cron.run": "Run now",
+  "jobs.cron.run.title": "Run {job} now",
+  "jobs.cron.run.impact":
+    "The check starts at once, with no second approval. It does not change when the next scheduled run happens. It reads a lot of data, so run it only when you need the result early.",
+  "jobs.cron.run.done": "Check started. Its row shows when it finishes.",
   "jobs.cron.col.schedule": "Schedule (Lagos time)",
   "jobs.cron.col.lastRun": "Last run",
   "jobs.cron.col.started": "Started",

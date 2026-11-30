@@ -17,13 +17,14 @@ import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
 import { formatCount, NO_VALUE } from "@/shared/lib/format";
 import {
+  getDeliveryPayload,
   listDeliveries,
   resendDelivery,
   type Delivery,
   type DeliveryChannel,
   type DeliveryStatus,
 } from "../api/systemApi";
-import { DeliveryPayload } from "./DeliveryPayload";
+import { RecordedPayload } from "./RecordedPayload";
 import { DeliveryStatusBadge } from "./DeliveryStatusBadge";
 
 // Only these can be sent again; the others are delivered or still being worked on.
@@ -237,7 +238,11 @@ export function WebhookDeliveries() {
               ]}
             />
             {/* Keyed, so one delivery's payload is never shown under another. */}
-            <DeliveryPayload key={selected.id} deliveryId={selected.id} />
+            <RecordedPayload
+              key={selected.id}
+              load={() => getDeliveryPayload(selected.id)}
+              note={t("jobs.delivery.payload.note")}
+            />
           </div>
         ) : null}
       </DetailsSheet>
