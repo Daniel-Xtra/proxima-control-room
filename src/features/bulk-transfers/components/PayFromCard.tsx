@@ -36,7 +36,7 @@ export function PayFromCard({
       <dl className="m-0 divide-y divide-border-soft">
         <Row
           label={t("bulk.field.source")}
-          value={source?.name ?? sourceId ?? t("common.notAvailable")}
+          value={source?.name ?? (sourceId ? t("common.noName") : t("common.notAvailable"))}
         />
         <Row
           label={t("bulk.balance.available")}

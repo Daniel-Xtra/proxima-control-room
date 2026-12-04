@@ -67,14 +67,7 @@ export function WalletProblems() {
                 {
                   key: "account",
                   header: t("customerWallets.col.account"),
-                  cell: (p) => (
-                    <div>
-                      <p className="m-0">{p.accountName || NO_VALUE}</p>
-                      <p className="m-0 text-xs text-muted-text">
-                        {t("customerWallets.walletId", { id: p.walletId })}
-                      </p>
-                    </div>
-                  ),
+                  cell: (p) => p.accountName || NO_VALUE,
                 },
                 {
                   key: "problem",

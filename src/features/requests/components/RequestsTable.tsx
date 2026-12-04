@@ -8,6 +8,7 @@ import type { AccountRequest, RequestFilters } from "../model/types";
 import { requestLabel } from "./requestLabel";
 import { RequestStatusBadge } from "./RequestStatusBadge";
 import { ReviewDrawer } from "./ReviewDrawer";
+import { subjectHeading } from "./subjectHeading";
 
 export function RequestsTable({
   filters,
@@ -23,6 +24,8 @@ export function RequestsTable({
   /** The page shown, pulled back when a filter leaves fewer pages than the one open. */
   const page = (total: number) =>
     Math.min(paging.page, Math.max(1, Math.ceil(total / paging.limit)));
+
+  const heading = showCustomer ? subjectHeading(filters.kind) : null;
 
   return (
     <>
@@ -45,24 +48,18 @@ export function RequestsTable({
             getRowId={(r) => r.id}
             onRowOpen={setSelected}
             columns={[
-              ...(showCustomer
+              ...(heading
                 ? [
                     {
                       key: "customer",
-                      header: t("requests.col.customer"),
+                      header: t(heading),
                       sortValue: (r: { customerName: string }) => r.customerName,
                       cell: (r: AccountRequest) => r.customerName,
                     },
                   ]
-                : [
-                    {
-                      key: "kind",
-                      header: t("requests.col.type"),
-                      sortValue: (r: { kind: string }) => r.kind,
-                      cell: (r: AccountRequest) => requestLabel(r),
-                    },
-                  ]),
-              ...(showCustomer && !filters.kind
+                : []),
+              // A tab of one kind needs no type column; mixed tabs and single-customer lists do.
+              ...(!showCustomer || !filters.kind || filters.kind === "other"
                 ? [
                     {
                       key: "kind",
@@ -73,7 +70,15 @@ export function RequestsTable({
                   ]
                 : []),
               { key: "by", header: t("requests.col.requestedBy"), cell: (r) => r.requestedBy },
-              { key: "reason", header: t("requests.col.reason"), cell: (r) => r.reason },
+              // On staff changes, what is being asked matters more than the reason, which the details show.
+              filters.kind === "staff"
+                ? {
+                    key: "kind",
+                    header: t("requests.col.type"),
+                    sortValue: (r: AccountRequest) => requestLabel(r),
+                    cell: (r: AccountRequest) => requestLabel(r),
+                  }
+                : { key: "reason", header: t("requests.col.reason"), cell: (r) => r.reason },
               {
                 key: "status",
                 header: t("requests.col.status"),

@@ -1,3 +1,4 @@
+import { t } from "@/shared/i18n/t";
 import { request } from "@/shared/api/client";
 import { fromApiAmount } from "@/shared/api/money";
 import type {
@@ -76,8 +77,6 @@ interface CaseDetailRow extends CaseRow {
   next_statuses: CaseStatus[];
 }
 
-const short = (id: string) => id.slice(0, 8);
-
 const toAlert = (row: AlertRow): RiskAlert => ({
   id: row.id,
   rule: row.rule_code,
@@ -89,7 +88,7 @@ const toAlert = (row: AlertRow): RiskAlert => ({
   lastActivityAt: row.details.last_activity_at ?? null,
   occurredAt: row.occurred_at,
   customerId: row.customer_id,
-  customerName: row.customer_name ?? short(row.customer_id),
+  customerName: row.customer_name ?? t("common.noName"),
   caseId: row.case_id,
   caseNumber: row.case_number,
   dismissReason: row.dismiss_reason,
@@ -103,7 +102,7 @@ const toCase = (row: CaseRow): RiskCase => ({
   status: row.status,
   outcome: row.outcome,
   customerId: row.customer_id,
-  customerName: row.customer_name ?? short(row.customer_id),
+  customerName: row.customer_name ?? t("common.noName"),
   assigneeName: row.assignee_name,
   assigned: row.assignee_id !== null,
   createdBy: row.created_by_name,

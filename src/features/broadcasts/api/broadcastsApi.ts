@@ -102,7 +102,7 @@ export async function getBroadcast(id: string): Promise<Broadcast> {
   ]);
   const log: DeliveryRecord[] = deliveries.data.map((row) => ({
     id: String(row.id),
-    recipient: row.customer_name ?? row.customer_id,
+    recipient: row.customer_name ?? t("common.noName"),
     status: row.status,
     ...(row.error ? { reason: row.error } : {}),
   }));

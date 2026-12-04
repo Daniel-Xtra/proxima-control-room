@@ -1,3 +1,5 @@
+import { t } from "@/shared/i18n/t";
+import { isInternalId, withoutIds } from "@/shared/lib/ids";
 import { humanize } from "@/shared/lib/format";
 import { request, type Page } from "@/shared/api/client";
 
@@ -71,10 +73,9 @@ export interface AuditEntry {
   before?: string;
   after?: string;
   /** The fields below feed the detail view. */
-  actorId: string;
   actorRole: string;
   targetType: string;
-  targetId: string;
+  targetReference: string;
   beforeData: Record<string, unknown> | null;
   afterData: Record<string, unknown> | null;
 }
@@ -95,7 +96,19 @@ interface AuditRow {
   after: Record<string, unknown> | null;
 }
 
-const show = (value: Record<string, unknown> | null) => (value ? JSON.stringify(value) : undefined);
+/** Recorded data with the ids taken out, or null when nothing readable is left. */
+function readable(value: Record<string, unknown> | null): Record<string, unknown> | null {
+  const kept = value ? (withoutIds(value) as Record<string, unknown>) : null;
+  return kept && Object.keys(kept).length > 0 ? kept : null;
+}
+
+const show = (value: Record<string, unknown> | null) => {
+  const kept = readable(value);
+  return kept ? JSON.stringify(kept) : undefined;
+};
+
+/** What was acted on, only where it is a reference a person would recognise. */
+const reference = (id: string | null) => (id && !isInternalId(id) ? id : "");
 
 export async function listAuditPage(filters: {
   search: string;
@@ -125,20 +138,19 @@ export async function listAuditPage(filters: {
   const items: AuditEntry[] = result.data.map((row) => ({
     id: row.id,
     at: row.occurred_at,
-    actor: row.actor_name ?? row.actor_id ?? "",
+    actor: row.actor_name ?? (row.actor_id ? t("common.noName") : ""),
     action: humanize(row.action),
-    target: [humanize(row.target_type), row.target_id].filter(Boolean).join(" "),
+    target: [humanize(row.target_type), reference(row.target_id)].filter(Boolean).join(" "),
     status: row.outcome === "success" ? "success" : "failed",
     ip: row.ip_address ?? "",
     reason: row.reason ?? undefined,
     before: show(row.before),
     after: show(row.after),
-    actorId: row.actor_id ?? "",
     actorRole: humanize(row.actor_role),
     targetType: humanize(row.target_type),
-    targetId: row.target_id ?? "",
-    beforeData: row.before,
-    afterData: row.after,
+    targetReference: reference(row.target_id),
+    beforeData: readable(row.before),
+    afterData: readable(row.after),
   }));
   return { items, total: result.total ?? items.length, page, limit };
 }
