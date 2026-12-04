@@ -56,6 +56,7 @@ export function AlertList({ filters, onFilter }: Props) {
       <FilterBar onClear={clear} dirty={dirty}>
         <NativeSelect
           aria-label={t("monitoring.filter.status")}
+          placeholder={t("monitoring.filter.status")}
           className="w-44"
           value={filters.status}
           onChange={(event) => onFilter({ status: event.target.value, page: "1" })}
@@ -69,6 +70,7 @@ export function AlertList({ filters, onFilter }: Props) {
         </NativeSelect>
         <NativeSelect
           aria-label={t("monitoring.filter.rule")}
+          placeholder={t("monitoring.filter.rule")}
           className="w-64"
           value={filters.rule}
           onChange={(event) => onFilter({ rule: event.target.value, page: "1" })}
@@ -82,6 +84,7 @@ export function AlertList({ filters, onFilter }: Props) {
         </NativeSelect>
         <NativeSelect
           aria-label={t("monitoring.filter.severity")}
+          placeholder={t("monitoring.filter.severity")}
           className="w-44"
           value={filters.severity}
           onChange={(event) => onFilter({ severity: event.target.value, page: "1" })}

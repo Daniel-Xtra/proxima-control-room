@@ -9,13 +9,8 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { SectionCard } from "@/shared/components/SectionCard";
 import { DataTable } from "@/shared/components/DataTable";
 import { Button } from "@/shared/components/ui/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
 import { formatCount } from "@/shared/lib/format";
@@ -63,7 +58,7 @@ export function BulkTransfersPage() {
         <div className="w-52">
           <Select value={filters.status} onValueChange={(v) => setFilter("status", v)}>
             <SelectTrigger aria-label={t("bulk.filter.status")}>
-              <SelectValue />
+              <FilterValue idle={filters.status === "all"} placeholder={t("bulk.filter.status")} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("bulk.filter.any")}</SelectItem>

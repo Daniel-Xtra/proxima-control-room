@@ -50,6 +50,7 @@ export function WalletList({ filters, onFilter }: Props) {
       >
         <NativeSelect
           aria-label={t("customerWallets.col.state")}
+          placeholder={t("customerWallets.col.state")}
           className="w-48"
           value={filters.state}
           onChange={(event) => onFilter({ state: event.target.value, page: "1" })}
@@ -60,6 +61,7 @@ export function WalletList({ filters, onFilter }: Props) {
         </NativeSelect>
         <NativeSelect
           aria-label={t("customerWallets.col.check")}
+          placeholder={t("customerWallets.col.check")}
           className="w-56"
           value={filters.check}
           onChange={(event) => onFilter({ check: event.target.value, page: "1" })}

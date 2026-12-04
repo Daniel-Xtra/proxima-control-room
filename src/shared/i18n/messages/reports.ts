@@ -97,7 +97,7 @@ export const reports = {
   "jobs.failed.description":
     "Jobs a worker gave up on after its retries. Only bank credits and fee charges can be run again, after a second person approves. Records cannot be removed. Jobs that failed before this record was introduced are not listed.",
   "jobs.failed.search": "Find by exact reference",
-  "jobs.failed.allQueues": "All queues",
+  "jobs.failed.allQueues": "All",
   "jobs.failed.queueOption": "{queue} ({count})",
   "jobs.failed.col.when": "Failed",
   "jobs.failed.col.queue": "Queue",

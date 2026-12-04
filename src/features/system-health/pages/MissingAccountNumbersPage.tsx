@@ -97,6 +97,7 @@ export function MissingAccountNumbersPage() {
       >
         <NativeSelect
           aria-label={t("wallets.col.status")}
+          placeholder={t("wallets.col.status")}
           className="w-56"
           value={filters.readiness}
           onChange={(event) => setFilter("readiness", event.target.value)}

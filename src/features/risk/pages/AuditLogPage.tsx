@@ -6,13 +6,8 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { SectionCard } from "@/shared/components/SectionCard";
 import { DataTable } from "@/shared/components/DataTable";
 import { StatusBadge } from "@/shared/components/StatusBadge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
@@ -57,7 +52,7 @@ export function AuditLogPage() {
         <div className="w-40">
           <Select value={filters.status} onValueChange={(v) => setFilter("status", v)}>
             <SelectTrigger aria-label={t("audit.filter.status")}>
-              <SelectValue />
+              <FilterValue idle={filters.status === "all"} placeholder={t("audit.filter.status")} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("audit.filter.any")}</SelectItem>

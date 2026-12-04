@@ -43,7 +43,7 @@ export const requests = {
   "requests.staffAction.mfa_reset": "Reset staff 2FA",
   "requests.staffAction.password_reset": "Send password reset link",
   "requests.filter.status": "Status",
-  "requests.filter.all": "All statuses",
+  "requests.filter.all": "All",
   "requests.status.pending": "Pending",
   "requests.status.approved": "Approved",
   "requests.status.rejected": "Rejected",

@@ -8,7 +8,7 @@ export const bulk = {
   "bulk.search": "Search batch name",
   "bulk.searchLabel": "Search bulk transfer batches",
   "bulk.filter.status": "Status",
-  "bulk.filter.any": "Any status",
+  "bulk.filter.any": "All",
   "bulk.empty.title": "No batches yet",
   "bulk.empty.description": "Batches appear here with the step they have reached.",
 

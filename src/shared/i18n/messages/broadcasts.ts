@@ -7,9 +7,9 @@ export const broadcasts = {
   "broadcasts.search": "Search name or creator",
   "broadcasts.searchLabel": "Search broadcasts",
   "broadcasts.filter.status": "Status",
-  "broadcasts.filter.anyStatus": "Any status",
+  "broadcasts.filter.anyStatus": "All",
   "broadcasts.filter.channel": "Channel",
-  "broadcasts.filter.anyChannel": "Any channel",
+  "broadcasts.filter.anyChannel": "All",
   "broadcasts.empty.title": "No broadcasts yet",
   "broadcasts.empty.description": "Broadcasts you submit appear here with their approval status.",
 
