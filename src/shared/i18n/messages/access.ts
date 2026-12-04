@@ -38,6 +38,7 @@ export const access = {
   "perm.request:view_all": "See every request in the queue",
   "perm.transaction:view": "View transactions",
   "perm.wallet:view": "View customer wallets",
+  "perm.merchant:view": "View merchants, their businesses and POS terminals",
   "perm.transaction:export": "Export transactions",
   "perm.transaction:requery": "Requery pending transactions",
   "perm.transaction:reverse": "Reverse transactions",

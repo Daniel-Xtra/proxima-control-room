@@ -25,6 +25,7 @@ export const NAV_ACCESS: NavAccess[] = [
       "customer:restrict",
     ],
   },
+  { id: "merchants", label: "nav.merchants", anyOf: ["merchant:view"] },
   { id: "wallets", label: "nav.wallets", anyOf: ["wallet:view"] },
   { id: "savings", label: "nav.savings", anyOf: ["savings:view"] },
   { id: "bulk-transfers", label: "nav.bulkTransfers", anyOf: ["bulk_transfer:view"] },

@@ -7,6 +7,7 @@ import { common } from "./messages/common";
 import { config } from "./messages/config";
 import { customers } from "./messages/customers";
 import { health } from "./messages/health";
+import { merchants } from "./messages/merchants";
 import { operations } from "./messages/operations";
 import { providerBalances } from "./messages/providerBalances";
 import { segments } from "./messages/segments";
@@ -37,6 +38,7 @@ export const messages = {
   ...health,
   ...providerBalances,
   ...wallets,
+  ...merchants,
   ...riskTools,
   ...reports,
 } as const;
