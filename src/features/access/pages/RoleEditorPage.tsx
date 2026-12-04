@@ -118,7 +118,11 @@ function RoleEditor({
   // The code is made from the name when the role is created, and never changes afterwards.
   const code = roleId ?? roleCodeFromName(name);
   const codeOk = roleId !== null || CODE_PATTERN.test(code);
-  const title = roleId ? (role?.name ?? roleId) : cloned ? t("roles.clone") : t("roles.create");
+  const title = roleId
+    ? (role?.name ?? t("common.noName"))
+    : cloned
+      ? t("roles.clone")
+      : t("roles.create");
   const share = permissions.length ? Math.round((held.size / permissions.length) * 100) : 0;
 
   function toggle(permissionCode: string, on: boolean) {

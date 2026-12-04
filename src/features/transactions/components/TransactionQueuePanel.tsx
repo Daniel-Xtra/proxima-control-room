@@ -10,13 +10,8 @@ import { MoneyText } from "@/shared/components/MoneyText";
 import { SectionCard } from "@/shared/components/SectionCard";
 import { StatCard } from "@/shared/components/StatCard";
 import { Button } from "@/shared/components/ui/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
 import { t } from "@/shared/i18n/t";
 import { formatCount, humanize } from "@/shared/lib/format";
 import { transactionKeys, useTransactionQueue } from "../api/queries";
@@ -240,7 +235,7 @@ function Choice({
     <div className="w-48">
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger aria-label={label} className="w-full">
-          <SelectValue />
+          <FilterValue idle={value === "all"} placeholder={label} />
         </SelectTrigger>
         <SelectContent>
           {options.map(([id, text]) => (

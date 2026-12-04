@@ -1,13 +1,8 @@
 import { FilterBar } from "@/shared/components/FilterBar";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { SectionCard } from "@/shared/components/SectionCard";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/shared/components/ui/Tabs";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
@@ -39,7 +34,10 @@ export function SavingsPage() {
         <div className="w-40">
           <Select value={filters.status} onValueChange={(value) => setFilter("status", value)}>
             <SelectTrigger aria-label={t("savings.filter.status")}>
-              <SelectValue />
+              <FilterValue
+                idle={filters.status === "all"}
+                placeholder={t("savings.filter.status")}
+              />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("savings.filter.any")}</SelectItem>

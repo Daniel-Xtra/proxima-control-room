@@ -8,6 +8,15 @@ import { formatKobo, humanize } from "@/shared/lib/format";
 
 type Payload = Record<string, unknown>;
 
+const INTERNAL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** Fields that only mean something to the system. A case id becomes a link, and a bulk source a name. */
+function isInternal(key: string, value: unknown) {
+  if (key === "case_id" || key === "source_account") return false;
+  if (key === "previous" || key === "source_account_name" || key.endsWith("_id")) return true;
+  return typeof value === "string" && INTERNAL_ID.test(value);
+}
+
 /** `is_active` becomes "Active", `daily_limit` becomes "Daily limit". */
 function label(key: string): string {
   const text = humanize(key).replace(/^is /, "").trim();
@@ -131,9 +140,7 @@ const SPECIAL_ROWS: Partial<
 function rowsFor(payload: Payload, type: string): Row[] {
   const previous = isObject(payload.previous) ? payload.previous : {};
   return Object.entries(payload)
-    .filter(
-      ([key]) => key !== "previous" && key !== "source_account_name" && key !== "restriction_id",
-    )
+    .filter(([key, value]) => !isInternal(key, value))
     .map(([key, value]) => {
       if (key === "case_id") {
         return {

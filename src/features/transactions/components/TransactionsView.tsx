@@ -9,13 +9,8 @@ import { RangeFilter } from "@/shared/components/RangeFilter";
 import { MoneyText } from "@/shared/components/MoneyText";
 import { SectionCard } from "@/shared/components/SectionCard";
 import { Button } from "@/shared/components/ui/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { t } from "@/shared/i18n/t";
 import { useTransactions } from "../api/queries";
 import { TRANSACTION_PURPOSES, type Transaction } from "../model/types";
@@ -238,7 +233,7 @@ function Filter({
     <div className="w-44">
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger aria-label={label}>
-          <SelectValue />
+          <FilterValue idle={value === "all"} placeholder={label} />
         </SelectTrigger>
         <SelectContent>
           {options.map(([id, text]) => (

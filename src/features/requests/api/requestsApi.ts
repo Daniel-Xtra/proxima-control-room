@@ -39,6 +39,8 @@ interface Approval {
   checker_unique_identifier: string | null;
   checker_name?: string | null;
   customer_name?: string | null;
+  /** The staff member a staff change is about. */
+  target_name?: string | null;
   current_limits?: { daily_limit: number; transaction_limit: number } | null;
   decision_reason: string | null;
   decided_at: string | null;
@@ -103,7 +105,21 @@ const STATUS: Record<ApprovalStatus, RequestStatus> = {
   EXPIRED: "expired",
 };
 
-const short = (id: string) => id.slice(0, 8);
+/**
+ * Who or what a request is about, in words a person can use. Internal ids are never shown: a
+ * request with nothing readable to name (a fee rule, a provider, a broadcast) has no subject.
+ */
+function subjectOf(a: Approval): string {
+  if (a.type === "FAILED_MESSAGE_REPLAY") {
+    return t("requests.target.failedJob", { id: a.target_id });
+  }
+  const name = a.customer_name ?? a.target_name;
+  if (name) return name;
+  const kind = TYPE_TO_KIND[a.type];
+  // A transaction reference is what staff search by, so it stays.
+  if (kind === "reversal" || kind === "refund") return a.target_id;
+  return kind ? t("common.noName") : "";
+}
 
 function toRequest(a: Approval): AccountRequest {
   // Types the UI has no dedicated screen for (fees, tier limits, bulk transfers, broadcasts) still show up.
@@ -125,20 +141,15 @@ function toRequest(a: Approval): AccountRequest {
     type: a.type,
     payload: a.payload ?? {},
     customerId: a.target_id,
-    customerName:
-      a.type === "FAILED_MESSAGE_REPLAY"
-        ? t("requests.target.failedJob", { id: a.target_id })
-        : (a.customer_name ?? short(a.target_id)),
+    customerName: subjectOf(a),
     ...(STAFF_ACTION[a.type] ? { staffAction: STAFF_ACTION[a.type] } : {}),
     ...(a.payload.role_code ? { roleCode: a.payload.role_code } : {}),
     requestedById: a.maker_unique_identifier,
-    requestedBy: a.maker_name ?? short(a.maker_unique_identifier),
+    requestedBy: a.maker_name ?? t("common.noName"),
     reason: a.reason,
     status: STATUS[a.status],
     createdAt: a.created_at,
-    ...(a.checker_unique_identifier
-      ? { decidedBy: a.checker_name ?? short(a.checker_unique_identifier) }
-      : {}),
+    ...(a.checker_unique_identifier ? { decidedBy: a.checker_name ?? t("common.noName") } : {}),
     ...(a.decided_at ? { decidedAt: a.decided_at } : {}),
     ...(a.decision_reason ? { adminComment: a.decision_reason } : {}),
     ...(a.failure ? { failure: a.failure } : {}),
@@ -263,6 +274,14 @@ export function createReplayRequest(input: { failedJobId: string; reason: string
       target_id: input.failedJobId,
       reason: input.reason,
     },
+  });
+}
+
+/** Withdraws a pending request. The server allows this for the person who raised it only. */
+export function cancelRequest(input: { id: string; reason: string }) {
+  return request<Approval>(`/admin/approvals/${encodeURIComponent(input.id)}/cancel`, {
+    method: "POST",
+    body: { reason: input.reason },
   });
 }
 

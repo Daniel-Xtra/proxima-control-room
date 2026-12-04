@@ -6,14 +6,9 @@ import { RangeFilter } from "@/shared/components/RangeFilter";
 import { SearchBox } from "@/shared/components/SearchBox";
 import { Button } from "@/shared/components/ui/Button";
 import { NativeSelect } from "@/shared/components/ui/NativeSelect";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
 import { t } from "@/shared/i18n/t";
 import { formatCount } from "@/shared/lib/format";
 import { useNavigate } from "react-router-dom";
@@ -227,7 +222,7 @@ function FilterSelect({
     <div className="w-40 max-sm:w-[calc(50%-0.25rem)]">
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger aria-label={label} className="h-12">
-          <SelectValue />
+          <FilterValue idle={value === "all"} placeholder={label} />
         </SelectTrigger>
         <SelectContent>
           {options.map(([id, text]) => (

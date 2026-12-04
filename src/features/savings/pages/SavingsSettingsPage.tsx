@@ -27,12 +27,14 @@ const touchesRates = (change: PendingSettingsChange) =>
 /** What a waiting change is about: the term in days, or the product's name. */
 function subjectOf(change: PendingSettingsChange, settings: SavingsSettings) {
   if (change.type === "SAVINGS_PRODUCT_CHANGE") {
-    return settings.products.find((p) => p.code === change.targetId)?.name ?? change.targetId;
+    return settings.products.find((p) => p.code === change.targetId)?.name ?? t("common.noName");
   }
   const term = settings.terms.find((row) => String(row.id) === change.targetId);
   if (term) return t("savings.days", { count: term.days });
   const days = Number(change.targetId.replace("term:", ""));
-  return Number.isFinite(days) && days > 0 ? t("savings.days", { count: days }) : change.targetId;
+  return Number.isFinite(days) && days > 0
+    ? t("savings.days", { count: days })
+    : t("common.noName");
 }
 
 export function SavingsSettingsPage() {

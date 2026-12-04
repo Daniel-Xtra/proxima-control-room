@@ -93,7 +93,7 @@ export const savings = {
   "savings.search": "Search plan or customer",
   "savings.searchLabel": "Search savings",
   "savings.filter.status": "Status",
-  "savings.filter.any": "Any status",
+  "savings.filter.any": "All",
   "savings.days": "{count} days",
   "savings.col.customer": "Customer",
   "savings.col.principal": "Principal",

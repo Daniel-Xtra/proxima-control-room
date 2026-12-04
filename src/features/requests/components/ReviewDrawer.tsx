@@ -9,7 +9,7 @@ import { KeyValueList } from "@/shared/components/KeyValueList";
 import { MoneyText } from "@/shared/components/MoneyText";
 import { Button } from "@/shared/components/ui/Button";
 import { t } from "@/shared/i18n/t";
-import { decideRequest } from "../api/requestsApi";
+import { cancelRequest, decideRequest } from "../api/requestsApi";
 import { approvePermission, type AccountRequest } from "../model/types";
 import { PayloadDetails } from "./PayloadDetails";
 import { requestLabel } from "./requestLabel";
@@ -25,6 +25,7 @@ export function ReviewDrawer({ request, onClose }: Props) {
   const user = useCurrentUser();
   const can = useCan();
   const [decision, setDecision] = useState<"approved" | "rejected" | null>(null);
+  const [cancelling, setCancelling] = useState(false);
 
   const isOwn = request?.requestedById === user.id;
   const overCeiling =
@@ -38,6 +39,10 @@ export function ReviewDrawer({ request, onClose }: Props) {
       ? t("requests.review.ceilingBlocked")
       : undefined;
   const canAct = request?.status === "pending" && mayDecide;
+  // Only the person who raised a request may withdraw it, and only while it is waiting.
+  const canCancel = request?.status === "pending" && isOwn;
+  // An approved request that then failed to run was still approved.
+  const outcome = request?.status === "rejected" ? "rejected" : "approved";
 
   return (
     <>
@@ -46,9 +51,13 @@ export function ReviewDrawer({ request, onClose }: Props) {
         onOpenChange={(open) => !open && onClose()}
         size="md"
         title={request ? requestLabel(request) : ""}
-        description={request?.customerName}
+        description={request?.customerName || undefined}
         action={
-          canAct ? (
+          canCancel ? (
+            <Button variant="destructive" onClick={() => setCancelling(true)}>
+              {t("requests.cancel.action")}
+            </Button>
+          ) : canAct ? (
             <>
               <Button
                 variant="outline"
@@ -88,12 +97,12 @@ export function ReviewDrawer({ request, onClose }: Props) {
               <KeyValueList
                 columns={1}
                 items={[
-                  { label: t("requests.review.decidedBy"), value: request.decidedBy },
+                  { label: t(`requests.review.${outcome}.by`), value: request.decidedBy },
                   {
-                    label: t("requests.review.decidedAt"),
+                    label: t(`requests.review.${outcome}.at`),
                     value: request.decidedAt ? <DateText iso={request.decidedAt} /> : null,
                   },
-                  { label: t("requests.review.adminComment"), value: request.adminComment },
+                  { label: t(`requests.review.${outcome}.comment`), value: request.adminComment },
                   ...(request.failure
                     ? [{ label: t("requests.status.failed"), value: request.failure }]
                     : []),
@@ -106,12 +115,34 @@ export function ReviewDrawer({ request, onClose }: Props) {
 
       {request ? (
         <ActionDialog
+          open={cancelling}
+          onOpenChange={setCancelling}
+          title={t("requests.cancel.action")}
+          description={[requestLabel(request), request.customerName].filter(Boolean).join(" · ")}
+          impact={t("requests.cancel.impact")}
+          confirmLabel={t("requests.cancel.action")}
+          dismissLabel={t("requests.cancel.keep")}
+          destructive
+          // Withdrawing your own request changes nothing else, and the server asks for no code.
+          requireTotp={false}
+          onConfirm={async ({ reason }) => {
+            await cancelRequest({ id: request.id, reason });
+            await queryClient.invalidateQueries();
+            setCancelling(false);
+            onClose();
+            return t("requests.cancel.done");
+          }}
+        />
+      ) : null}
+
+      {request ? (
+        <ActionDialog
           open={decision !== null}
           onOpenChange={(open) => !open && setDecision(null)}
           title={
             decision === "approved" ? t("requests.review.approve") : t("requests.review.reject")
           }
-          description={`${requestLabel(request)} · ${request.customerName}`}
+          description={[requestLabel(request), request.customerName].filter(Boolean).join(" · ")}
           impact={
             decision === "approved"
               ? t(`requests.approve.impact.${request.kind}`, { name: request.customerName })

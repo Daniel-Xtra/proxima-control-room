@@ -8,13 +8,8 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { SectionCard } from "@/shared/components/SectionCard";
 import { SimpleTable } from "@/shared/components/SimpleTable";
 import { Button } from "@/shared/components/ui/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
 import { formatCount } from "@/shared/lib/format";
@@ -69,7 +64,10 @@ export function BroadcastsPage() {
         <div className="w-48">
           <Select value={filters.status} onValueChange={(v) => setFilter("status", v)}>
             <SelectTrigger aria-label={t("broadcasts.filter.status")}>
-              <SelectValue />
+              <FilterValue
+                idle={filters.status === "all"}
+                placeholder={t("broadcasts.filter.status")}
+              />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("broadcasts.filter.anyStatus")}</SelectItem>
@@ -88,7 +86,10 @@ export function BroadcastsPage() {
         <div className="w-44">
           <Select value={filters.channel} onValueChange={(v) => setFilter("channel", v)}>
             <SelectTrigger aria-label={t("broadcasts.filter.channel")}>
-              <SelectValue />
+              <FilterValue
+                idle={filters.channel === "all"}
+                placeholder={t("broadcasts.filter.channel")}
+              />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("broadcasts.filter.anyChannel")}</SelectItem>

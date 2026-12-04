@@ -20,10 +20,10 @@ const DEFAULTS = { tab: "fees" };
 function subjectOf(change: PendingChange, config: PlatformConfig) {
   if (change.kind === "fee") {
     const live = config.fees.find((fee) => String(fee.id) === change.targetId);
-    return live?.name ?? change.name ?? change.targetId;
+    return live?.name ?? change.name ?? t("common.noName");
   }
   const tier = config.limits.find((limit) => limit.id === change.targetId);
-  return tier?.kycLevel ? t("config.tier.level", { level: tier.kycLevel }) : change.targetId;
+  return tier?.kycLevel ? t("config.tier.level", { level: tier.kycLevel }) : t("common.noName");
 }
 
 export function PlatformConfigPage() {

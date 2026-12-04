@@ -99,6 +99,7 @@ export function WebhookDeliveries() {
       >
         <NativeSelect
           aria-label={t("jobs.col.status")}
+          placeholder={t("jobs.col.status")}
           className="w-48"
           value={filters.status}
           onChange={(event) => setFilter("status", event.target.value)}
@@ -112,6 +113,7 @@ export function WebhookDeliveries() {
         </NativeSelect>
         <NativeSelect
           aria-label={t("jobs.delivery.col.channel")}
+          placeholder={t("jobs.delivery.col.channel")}
           className="w-48"
           value={filters.channel}
           onChange={(event) => setFilter("channel", event.target.value)}

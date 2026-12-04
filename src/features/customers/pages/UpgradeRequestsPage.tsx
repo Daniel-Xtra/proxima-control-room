@@ -7,14 +7,9 @@ import { PageHeader } from "@/shared/components/PageHeader";
 import { SearchBox } from "@/shared/components/SearchBox";
 import { Button } from "@/shared/components/ui/Button";
 import { NativeSelect } from "@/shared/components/ui/NativeSelect";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/shared/components/ui/Select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/shared/components/ui/Select";
 import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
 import { t } from "@/shared/i18n/t";
 import { useUpgradeRequests } from "../api/queries";
 import { CustomerAreaTabs } from "../components/CustomerAreaTabs";
@@ -63,7 +58,10 @@ export function UpgradeRequestsPage() {
           <div className="w-44 max-sm:w-[calc(50%-0.25rem)]">
             <Select value={filters.status} onValueChange={(v) => setFilter("status", v)}>
               <SelectTrigger aria-label={t("customers.filter.status")} className="h-12">
-                <SelectValue />
+                <FilterValue
+                  idle={filters.status === "all"}
+                  placeholder={t("customers.filter.status")}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">{t("customers.filter.anyStatus")}</SelectItem>

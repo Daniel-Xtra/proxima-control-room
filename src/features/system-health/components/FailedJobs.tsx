@@ -84,6 +84,7 @@ export function FailedJobs() {
       >
         <NativeSelect
           aria-label={t("jobs.failed.col.queue")}
+          placeholder={t("jobs.failed.col.queue")}
           className="w-64"
           value={filters.queue}
           onChange={(event) => setFilter("queue", event.target.value)}

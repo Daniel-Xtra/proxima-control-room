@@ -5,8 +5,8 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/shared/components/ui/Select";
+import { FilterValue } from "@/shared/components/ui/FilterValue";
 
 // Radix does not allow an empty-string item value, so the "no filter" option travels under a placeholder value.
 const EMPTY = "__empty__";
@@ -43,6 +43,9 @@ function readOptions(children: React.ReactNode): Opt[] {
 
 type SelectProps = Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "onChange" | "value"> & {
   value?: string | number;
+  /** Shown, muted, while the value is `idleValue`. */
+  placeholder?: string;
+  idleValue?: string;
   onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 };
 
@@ -56,6 +59,8 @@ export const NativeSelect = React.forwardRef<HTMLButtonElement, SelectProps>(
       className,
       children,
       value,
+      placeholder,
+      idleValue = "all",
       onChange,
       id,
       name,
@@ -92,7 +97,7 @@ export const NativeSelect = React.forwardRef<HTMLButtonElement, SelectProps>(
           aria-describedby={describedBy}
           className={cn("data-[size=default]:h-10", className)}
         >
-          <SelectValue />
+          <FilterValue idle={current === idleValue} placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
           {options.map((o) => (

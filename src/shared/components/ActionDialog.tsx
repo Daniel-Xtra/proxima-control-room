@@ -37,6 +37,8 @@ export interface ActionDialogProps {
   impact?: ReactNode;
   /** The confirm button is named after the action, e.g. "Freeze account". */
   confirmLabel: string;
+  /** Replaces "Cancel" on the button that closes the dialog, for an action that is itself a cancellation. */
+  dismissLabel?: string;
   /** Irreversible or harmful: the confirm button turns destructive. */
   destructive?: boolean;
   /** Extra inputs for this action, shown above the reason. */
@@ -69,6 +71,7 @@ export function ActionDialog({
   description,
   impact,
   confirmLabel,
+  dismissLabel,
   destructive,
   children,
   blocked,
@@ -251,7 +254,7 @@ export function ActionDialog({
                 </Button>
               ) : (
                 <Button variant="outline" disabled={busy} onClick={() => handleOpenChange(false)}>
-                  {t("common.cancel")}
+                  {dismissLabel ?? t("common.cancel")}
                 </Button>
               )}
               <Button

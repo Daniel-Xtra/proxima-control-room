@@ -55,6 +55,8 @@ export function CaseList({ filters, onFilter }: Props) {
         </NativeSelect>
         <NativeSelect
           aria-label={t("monitoring.filter.assignee")}
+          placeholder={t("monitoring.filter.assignee")}
+          idleValue="anyone"
           className="w-48"
           value={filters.assignee}
           onChange={(event) => onFilter({ assignee: event.target.value, page: "1" })}

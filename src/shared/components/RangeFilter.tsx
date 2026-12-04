@@ -8,7 +8,8 @@ import {
   parseCustomRange,
 } from "../lib/dateRange";
 import { DateRangePicker } from "./DateRangePicker";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/Select";
+import { Select, SelectContent, SelectItem, SelectTrigger } from "./ui/Select";
+import { FilterValue } from "./ui/FilterValue";
 
 interface Props {
   label: string;
@@ -40,7 +41,7 @@ export function RangeFilter({ label, value, onChange, options, maxSpanDays }: Pr
           }
         >
           <SelectTrigger aria-label={label}>
-            <SelectValue />
+            <FilterValue idle={value === "all"} placeholder={label} />
           </SelectTrigger>
           <SelectContent>
             {options.map(([id, text]) => (

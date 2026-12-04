@@ -49,12 +49,10 @@ export function AuditDetailSheet({
               { label: t("audit.col.time"), value: <DateText iso={entry.at} /> },
               { label: t("audit.col.actor"), value: entry.actor || NO_VALUE },
               { label: t("audit.detail.role"), value: entry.actorRole || NO_VALUE },
-              { label: t("audit.detail.actorId"), value: entry.actorId || NO_VALUE },
               { label: t("audit.detail.targetType"), value: entry.targetType || NO_VALUE },
-              { label: t("audit.detail.targetId"), value: entry.targetId || NO_VALUE },
+              { label: t("audit.detail.reference"), value: entry.targetReference || NO_VALUE },
               { label: t("audit.ip"), value: entry.ip || NO_VALUE },
               { label: t("audit.detail.reason"), value: entry.reason || NO_VALUE },
-              { label: t("audit.detail.id"), value: <span className="tabular">{entry.id}</span> },
             ]}
           />
           <Json label={t("audit.detail.before")} value={entry.beforeData} />
