@@ -26,6 +26,12 @@ import {
 } from "@/features/bulk-transfers";
 import { BannersPage } from "@/features/content";
 import { CustomerDetailPage, CustomersPage, UpgradeRequestsPage } from "@/features/customers";
+import {
+  MerchantBusinessPage,
+  MerchantPage,
+  MerchantsPage,
+  MerchantTerminalPage,
+} from "@/features/merchants";
 import { OverviewPage } from "@/features/overview";
 import { ReportsPage } from "@/features/reports";
 import { RequestsPage } from "@/features/requests";
@@ -104,6 +110,40 @@ export function App() {
                 }
               />
               <Route path="requests" element={<RequestsPage />} />
+              <Route
+                path="merchants"
+                element={
+                  <RequirePermission permission="merchant:view">
+                    <MerchantsPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="merchants/:merchantId"
+                element={
+                  <RequirePermission permission="merchant:view">
+                    <MerchantPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="merchants/businesses/:businessId"
+                element={
+                  <RequirePermission permission="merchant:view">
+                    <MerchantBusinessPage />
+                  </RequirePermission>
+                }
+              />
+              <Route
+                path="merchants/businesses/:businessId/terminals/:terminalId"
+                element={
+                  <RequirePermission permission="merchant:view">
+                    <RequirePermission permission="transaction:view">
+                      <MerchantTerminalPage />
+                    </RequirePermission>
+                  </RequirePermission>
+                }
+              />
               <Route
                 path="wallets"
                 element={

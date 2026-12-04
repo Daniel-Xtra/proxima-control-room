@@ -30,6 +30,7 @@ export const PERMISSIONS_BY_MODULE = {
   transactions: [
     "transaction:view",
     "wallet:view",
+    "merchant:view",
     "transaction:export",
     "transaction:requery",
     "transaction:reverse",

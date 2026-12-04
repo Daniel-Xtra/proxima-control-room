@@ -49,6 +49,7 @@ export const PERMISSION_SOURCES: Record<Permission, readonly string[]> = {
 
   "transaction:view": ["txn.view"],
   "wallet:view": ["wallet.view"],
+  "merchant:view": ["merchant.view"],
   "transaction:export": ["txn.export"],
   "transaction:requery": ["txn.requery"],
   "transaction:reverse": ["txn.reversal.request"],
