@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AsyncBody } from "@/shared/components/AsyncBody";
 import { DataTable } from "@/shared/components/DataTable";
 import { DateText } from "@/shared/components/DateText";
@@ -11,6 +11,7 @@ import { useUrlFilters } from "@/shared/hooks/useUrlFilters";
 import { t } from "@/shared/i18n/t";
 import { formatCount } from "@/shared/lib/format";
 import { listMerchants } from "../api/merchantsApi";
+import { Avatar } from "../components/Avatar";
 import { Lines } from "../components/Lines";
 import { AccountBadge } from "../model/badges";
 import type { Merchant, MerchantFilters } from "../model/types";
@@ -18,6 +19,7 @@ import type { Merchant, MerchantFilters } from "../model/types";
 const DEFAULTS = { q: "", type: "all", status: "all", page: "1", limit: "10" };
 
 export function MerchantsPage() {
+  const navigate = useNavigate();
   const [filters, , { setFilters }] = useUrlFilters(DEFAULTS);
   const page = Math.max(1, Number(filters.page) || 1);
   const limit = Number(filters.limit) || 10;
@@ -92,6 +94,7 @@ export function MerchantsPage() {
                 caption={t("merchants.title")}
                 rows={data.items}
                 getRowId={(merchant) => merchant.id}
+                onRowOpen={(merchant) => navigate(`/merchants/${merchant.id}`)}
                 page={page}
                 limit={limit}
                 total={data.total}
@@ -102,9 +105,19 @@ export function MerchantsPage() {
                     key: "merchant",
                     header: t("merchants.col.merchant"),
                     alwaysVisible: true,
+                    primary: true,
                     cell: (m) => (
-                      <Link to={`/merchants/${m.id}`} className="font-medium text-ink underline">
-                        {m.name}
+                      <Link
+                        to={`/merchants/${m.id}`}
+                        className="group flex min-w-0 items-center gap-3"
+                      >
+                        <Avatar
+                          name={m.name}
+                          className="size-8 bg-success-bg text-xs text-success-text"
+                        />
+                        <span className="truncate font-medium text-ink group-hover:underline">
+                          {m.name}
+                        </span>
                       </Link>
                     ),
                   },

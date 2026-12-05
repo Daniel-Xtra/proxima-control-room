@@ -18,7 +18,6 @@ export const merchants = {
   "merchants.type.agent": "Agent",
   "merchants.state.enabled": "Enabled",
   "merchants.state.disabled": "Disabled",
-  "merchants.profile": "Profile",
   "merchants.phone": "Phone",
   "merchants.email": "Email",
   "merchants.noBusinesses": "No business is attached to this merchant.",

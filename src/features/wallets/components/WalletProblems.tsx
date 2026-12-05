@@ -9,7 +9,7 @@ import { t } from "@/shared/i18n/t";
 import { NO_VALUE } from "@/shared/lib/format";
 import { listWalletProblems } from "../api/walletsApi";
 import type { WalletProblem } from "../model/types";
-import { OpenCustomerButton } from "./OpenCustomerButton";
+import { OpenOwnerButton } from "./OpenOwnerButton";
 
 /** Wallets whose stored figures do not match their transactions, as found by the nightly check. */
 export function WalletProblems() {
@@ -103,10 +103,12 @@ export function WalletProblems() {
                   alwaysVisible: true,
                   align: "right",
                   cell: (p) => (
-                    <OpenCustomerButton
+                    <OpenOwnerButton
                       name={p.accountName}
                       accountType={p.accountType}
                       customerId={p.customerId}
+                      businessId={p.businessId}
+                      merchantId={p.merchantId}
                     />
                   ),
                 },

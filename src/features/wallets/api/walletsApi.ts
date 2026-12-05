@@ -8,6 +8,8 @@ interface WalletRow {
   account_number: string | null;
   account_type: string | null;
   customer_id: string | null;
+  business_id?: string | null;
+  merchant_id?: string | null;
   balance: number;
   ledger_balance: number;
   money_in: number;
@@ -38,6 +40,8 @@ export async function listWallets(filters: WalletFilters) {
     accountNumber: row.account_number,
     accountType: row.account_type ?? "",
     customerId: row.customer_id,
+    businessId: row.business_id ?? null,
+    merchantId: row.merchant_id ?? null,
     balanceKobo: fromApiAmount(row.balance),
     ledgerBalanceKobo: fromApiAmount(row.ledger_balance),
     moneyInKobo: fromApiAmount(row.money_in),
@@ -55,6 +59,8 @@ interface ProblemRow {
   account_name: string | null;
   account_type: string | null;
   customer_id: string | null;
+  business_id?: string | null;
+  merchant_id?: string | null;
   check_type: WalletCheck;
   expected: number;
   actual: number;
@@ -76,6 +82,8 @@ export async function listWalletProblems(page: number, limit: number) {
     accountName: row.account_name ?? "",
     accountType: row.account_type ?? "",
     customerId: row.customer_id,
+    businessId: row.business_id ?? null,
+    merchantId: row.merchant_id ?? null,
     check: row.check_type,
     expectedKobo: fromApiAmount(row.expected),
     actualKobo: fromApiAmount(row.actual),
