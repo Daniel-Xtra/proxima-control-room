@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { AsyncBody } from "@/shared/components/AsyncBody";
 import { DateText } from "@/shared/components/DateText";
 import { KpiStrip } from "@/shared/components/KpiStrip";
@@ -16,6 +16,7 @@ import { VerificationBadge } from "../model/badges";
 import type { Business } from "../model/types";
 
 export function MerchantPage() {
+  const navigate = useNavigate();
   const { merchantId = "" } = useParams();
   const merchant = useApiQuery(["merchants", "detail", merchantId], () => getMerchant(merchantId));
   const title = merchant.data?.name ?? t("merchants.merchant");
@@ -56,18 +57,14 @@ export function MerchantPage() {
                   caption={t("merchants.col.businesses")}
                   rows={data.businesses}
                   getRowId={(business) => business.id}
+                  onRowOpen={(business) => navigate(`/merchants/businesses/${business.id}`)}
                   columns={[
                     {
                       key: "business",
                       header: t("merchants.business"),
                       cell: (b) => (
                         <div>
-                          <Link
-                            to={`/merchants/businesses/${b.id}`}
-                            className="font-medium text-ink underline"
-                          >
-                            {b.name}
-                          </Link>
+                          <p className="m-0 font-medium text-ink">{b.name}</p>
                           {b.isSubBusiness ? (
                             <p className="m-0 text-xs text-muted-text">
                               {b.parentName

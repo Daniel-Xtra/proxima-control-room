@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { Can } from "@/features/auth";
+import { useNavigate } from "react-router-dom";
+import { useCan } from "@/features/auth";
 import { AsyncBody } from "@/shared/components/AsyncBody";
 import { DateText } from "@/shared/components/DateText";
 import { MoneyText } from "@/shared/components/MoneyText";
@@ -15,6 +15,8 @@ import type { Terminal } from "../model/types";
 import { Lines } from "./Lines";
 
 export function TerminalList({ businessId }: { businessId: string }) {
+  const navigate = useNavigate();
+  const can = useCan();
   const terminals = useApiQuery(["merchants", "terminals", businessId], () =>
     listTerminals(businessId),
   );
@@ -32,6 +34,12 @@ export function TerminalList({ businessId }: { businessId: string }) {
             caption={t("merchants.tab.terminals")}
             rows={rows}
             getRowId={(row) => `${row.serialNumber}-${row.linkedAt}`}
+            // A terminal opens on its transactions, so only staff who may see those get the button.
+            onRowOpen={
+              can("transaction:view")
+                ? (row) => navigate(`/merchants/businesses/${businessId}/terminals/${row.id}`)
+                : undefined
+            }
             columns={[
               {
                 key: "terminal",
@@ -72,25 +80,6 @@ export function TerminalList({ businessId }: { businessId: string }) {
                 key: "linked",
                 header: t("merchants.terminals.linked"),
                 cell: (row) => <DateText iso={row.linkedAt} dateOnly />,
-              },
-              {
-                key: "actions",
-                header: "",
-                alwaysVisible: true,
-                align: "right",
-                cell: (row) => (
-                  <Can permission="transaction:view">
-                    <Link
-                      to={`/merchants/businesses/${businessId}/terminals/${row.id}`}
-                      aria-label={t("merchants.txn.viewFor", {
-                        name: row.name ?? row.serialNumber ?? t("merchants.terminal"),
-                      })}
-                      className="font-medium whitespace-nowrap text-ink underline"
-                    >
-                      {t("merchants.tab.transactions")}
-                    </Link>
-                  </Can>
-                ),
               },
             ]}
           />

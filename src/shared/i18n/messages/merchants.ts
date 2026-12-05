@@ -69,7 +69,6 @@ export const merchants = {
   "merchants.txn.debit": "Money out",
   "merchants.txn.balanceAfter": "Balance after",
   "merchants.txn.success": "Successful",
-  "merchants.txn.viewFor": "Transactions for {name}",
   "merchants.txn.terminalDescription": "Money in and out of this terminal.",
   "merchants.sweep.completed": "Completed",
   "merchants.sweep.processing": "Processing",
