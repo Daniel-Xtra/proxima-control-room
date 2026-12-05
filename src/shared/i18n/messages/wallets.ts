@@ -26,6 +26,8 @@ export const wallets = {
   "customerWallets.check.count": "{count} to look at",
   "customerWallets.check.none": "None open",
   "customerWallets.openCustomer": "Open customer for {name}",
+  "customerWallets.openBusiness": "Open business for {name}",
+  "customerWallets.openMerchant": "Open merchant for {name}",
   "customerWallets.problem.balance": "Balance differs from the latest transaction",
   "customerWallets.problem.money_in": "Money in differs from the total of credits",
   "customerWallets.problems.hint":

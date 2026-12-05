@@ -11,7 +11,7 @@ import { t } from "@/shared/i18n/t";
 import { formatCount, humanize, NO_VALUE } from "@/shared/lib/format";
 import { listWallets } from "../api/walletsApi";
 import type { CustomerWallet, WalletFilters } from "../model/types";
-import { OpenCustomerButton } from "./OpenCustomerButton";
+import { OpenOwnerButton } from "./OpenOwnerButton";
 
 interface Props {
   filters: { q: string; state: string; check: string; page: string; limit: string };
@@ -164,10 +164,12 @@ export function WalletList({ filters, onFilter }: Props) {
                   alwaysVisible: true,
                   align: "right",
                   cell: (w) => (
-                    <OpenCustomerButton
+                    <OpenOwnerButton
                       name={w.accountName}
                       accountType={w.accountType}
                       customerId={w.customerId}
+                      businessId={w.businessId}
+                      merchantId={w.merchantId}
                     />
                   ),
                 },

@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { AsyncBody } from "@/shared/components/AsyncBody";
 import { DateText } from "@/shared/components/DateText";
-import { KeyValueList } from "@/shared/components/KeyValueList";
+import { KpiStrip } from "@/shared/components/KpiStrip";
 import { MoneyText } from "@/shared/components/MoneyText";
 import { PageHeader } from "@/shared/components/PageHeader";
 import { SectionCard } from "@/shared/components/SectionCard";
@@ -11,7 +11,8 @@ import { t } from "@/shared/i18n/t";
 import { formatCount, NO_VALUE } from "@/shared/lib/format";
 import { getMerchant } from "../api/merchantsApi";
 import { Lines } from "../components/Lines";
-import { AccountBadge, VerificationBadge } from "../model/badges";
+import { MerchantHeader } from "../components/MerchantHeader";
+import { VerificationBadge } from "../model/badges";
 import type { Business } from "../model/types";
 
 export function MerchantPage() {
@@ -23,42 +24,29 @@ export function MerchantPage() {
     <>
       <PageHeader
         title={title}
+        hideTitle
         crumbs={[
           { label: t("nav.group.customers") },
           { label: t("merchants.title"), to: "/merchants" },
           { label: title },
         ]}
-        meta={
-          merchant.data ? (
-            <AccountBadge status={merchant.data.enabled ? "enabled" : "disabled"} />
-          ) : undefined
-        }
       />
       <AsyncBody query={merchant}>
         {(data) => (
           <div className="flex flex-col gap-4">
-            <SectionCard title={t("merchants.profile")}>
-              <KeyValueList
-                columns={3}
-                items={[
-                  { label: t("merchants.col.type"), value: t(`merchants.type.${data.type}`) },
-                  { label: t("merchants.phone"), value: data.phone ?? NO_VALUE },
-                  { label: t("merchants.email"), value: data.email ?? NO_VALUE },
-                  {
-                    label: t("merchants.col.joined"),
-                    value: <DateText iso={data.joinedAt} dateOnly />,
-                  },
-                  {
-                    label: t("merchants.col.businesses"),
-                    value: formatCount(data.businessCount),
-                  },
-                  {
-                    label: t("merchants.col.terminals"),
-                    value: formatCount(data.terminalCount),
-                  },
-                ]}
-              />
-            </SectionCard>
+            <MerchantHeader merchant={data} />
+
+            <KpiStrip
+              columns={3}
+              cells={[
+                { label: t("merchants.col.businesses"), value: formatCount(data.businessCount) },
+                { label: t("merchants.col.terminals"), value: formatCount(data.terminalCount) },
+                {
+                  label: t("merchants.col.joined"),
+                  value: <DateText iso={data.joinedAt} dateOnly />,
+                },
+              ]}
+            />
 
             <SectionCard title={t("merchants.col.businesses")} flush>
               {data.businesses.length === 0 ? (

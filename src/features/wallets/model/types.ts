@@ -5,6 +5,9 @@ export interface CustomerWallet {
   accountNumber: string | null;
   accountType: string;
   customerId: string | null;
+  /** Set on business wallets whose owner the merchants area can show. */
+  businessId: string | null;
+  merchantId: string | null;
   balanceKobo: number;
   ledgerBalanceKobo: number;
   moneyInKobo: number;
@@ -22,6 +25,9 @@ export interface WalletProblem {
   accountName: string;
   accountType: string;
   customerId: string | null;
+  /** Set on business wallets whose owner the merchants area can show. */
+  businessId: string | null;
+  merchantId: string | null;
   check: WalletCheck;
   /** What the wallet's transactions add up to. */
   expectedKobo: number;
