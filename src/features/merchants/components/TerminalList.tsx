@@ -13,6 +13,7 @@ import { listTerminals } from "../api/merchantsApi";
 import { LinkBadge } from "../model/badges";
 import type { Terminal } from "../model/types";
 import { Lines } from "./Lines";
+import { MaskedValue } from "./MaskedValue";
 
 export function TerminalList({ businessId }: { businessId: string }) {
   const navigate = useNavigate();
@@ -67,7 +68,19 @@ export function TerminalList({ businessId }: { businessId: string }) {
               {
                 key: "account",
                 header: t("merchants.terminals.account"),
-                cell: (row) => <Lines main={row.accountNumber} sub={row.bankName} />,
+                cell: (row) => (
+                  <div>
+                    <MaskedValue
+                      target={{ businessId, terminalId: row.id }}
+                      field="account_number"
+                      label={t("merchants.terminals.account")}
+                      masked={row.accountNumber}
+                    />
+                    {row.bankName ? (
+                      <p className="m-0 text-xs text-muted-text">{row.bankName}</p>
+                    ) : null}
+                  </div>
+                ),
               },
               {
                 key: "balance",

@@ -224,3 +224,25 @@ export async function listSweeps(businessId: string, page: number, limit: number
   }));
   return { ...result, items };
 }
+
+export type UnmaskField = "email" | "phone_number" | "account_number";
+
+export type RevealTarget = { merchantId: string } | { businessId: string; terminalId?: string };
+
+/** Reveals one masked value. The API needs a fresh MFA step-up and a written reason, and audits the access. */
+export async function unmask(target: RevealTarget, field: UnmaskField, reason: string) {
+  const id = encodeURIComponent;
+  let path = "/admin/merchants/";
+  if ("merchantId" in target) path += id(target.merchantId);
+  else {
+    path += `businesses/${id(target.businessId)}`;
+    if (target.terminalId) path += `/terminals/${id(target.terminalId)}`;
+  }
+  // A terminal has only its account number to reveal, so that route takes no field list.
+  const terminal = "terminalId" in target && target.terminalId;
+  const result = await request<Partial<Record<UnmaskField, string | null>>>(`${path}/unmask`, {
+    method: "POST",
+    body: terminal ? { reason } : { fields: [field], reason },
+  });
+  return result[field];
+}
